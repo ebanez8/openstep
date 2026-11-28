@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing version tag to release (for example v0.2.0)
+        description: Existing version tag to package (for example v1.0.0)
         required: true
         type: string
 
@@ -34,13 +34,13 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.426'
+          global-json-file: global.json
 
       - name: Validate release version
         shell: pwsh
         run: |
           if ($env:RELEASE_TAG -notmatch '^v\d+\.\d+\.\d+$') {
-            throw "Expected a version tag such as v0.2.0."
+            throw "Expected a version tag such as v1.0.0."
           }
           [xml]$project = Get-Content src/OpenSteps.App/OpenSteps.App.csproj
           $version = ($project.Project.PropertyGroup | Where-Object { $_.Version }).Version
@@ -75,12 +75,12 @@ jobs:
           name: windows-test-results
           path: artifacts/test-results
 
-      - name: Publish GitHub release
+      - name: Create GitHub release draft
         shell: pwsh
         run: |
           $notes = "docs/releases/$env:RELEASE_TAG.md"
           if (-not (Test-Path $notes)) {
             throw "Missing release notes: $notes"
           }
-          gh release create $env:RELEASE_TAG "artifacts/OpenSteps-$env:RELEASE_TAG-win-x64.exe" "artifacts/OpenSteps-$env:RELEASE_TAG-win-x64.exe.sha256" "artifacts/OpenSteps-$env:RELEASE_TAG-win-x64.zip" "artifacts/OpenSteps-$env:RELEASE_TAG-win-x64.zip.sha256" --verify-tag --title "OpenSteps $env:RELEASE_TAG" --notes-file $notes
+          gh release create $env:RELEASE_TAG "artifacts/OpenSteps-$env:RELEASE_TAG-win-x64.exe" "artifacts/OpenSteps-$env:RELEASE_TAG-win-x64.exe.sha256" "artifacts/OpenSteps-$env:RELEASE_TAG-win-x64.zip" "artifacts/OpenSteps-$env:RELEASE_TAG-win-x64.zip.sha256" --verify-tag --draft --title "OpenSteps $env:RELEASE_TAG" --notes-file $notes
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

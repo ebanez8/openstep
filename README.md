@@ -6,7 +6,7 @@ OpenSteps, masaüstünde yaptığınız işlemleri ekran görüntüleri ve tıkl
 
 Kaydı durdurduğunuzda rehberi doğrudan HTML olarak kaydedebilirsiniz. Ekran görüntüleri ve görüntüleyici aynı dosyanın içindedir; alıcı dosyayı Edge veya Chrome ile internet bağlantısı olmadan açabilir.
 
-[**Windows için indir**](https://github.com/b061raporlama-hash/openstep/releases/latest) · [Sürüm notları](docs/releases/v0.4.1.md) · [Hata bildir](https://github.com/b061raporlama-hash/openstep/issues)
+[**Windows için indir**](https://github.com/b061raporlama-hash/openstep/releases/latest) · [Sürüm notları](docs/releases/v1.0.0.md) · [Hata bildir](https://github.com/b061raporlama-hash/openstep/issues)
 
 <p align="center">
   <img src="img/current/html-viewer.png" alt="OpenSteps HTML çıktısı: solda adım listesi, ortada ekran görüntüsü, altta açıklama ve gezinme düğmeleri" width="1000" />
@@ -15,15 +15,15 @@ Kaydı durdurduğunuzda rehberi doğrudan HTML olarak kaydedebilirsiniz. Ekran g
 </p>
 
 > [!NOTE]
-> OpenSteps geliştirme aşamasında bir Windows beta uygulamasıdır. Masaüstü arayüzü İngilizce, dışa aktarılan HTML rehberinin kontrolleri Türkçedir. Paylaşmadan önce ekran görüntülerini ve açıklamaları gözden geçirin.
+> Masaüstü arayüzü İngilizce, dışa aktarılan HTML rehberinin kontrolleri Türkçedir. Paylaşmadan önce ekran görüntülerini ve açıklamaları gözden geçirin.
 
 ## İndir ve çalıştır
 
-1. [Son sürümün](https://github.com/b061raporlama-hash/openstep/releases/latest) **Assets** bölümünden `OpenSteps-…-win-x64.exe` dosyasını indirin.
-2. İndirdiğiniz dosyayı çalıştırın. Uygulama taşınabilirdir; kurulum yapmaz ve Başlat menüsüne kısayol eklemez.
-3. Alternatif olarak ZIP paketini çıkarıp içindeki `OpenSteps.App.exe` dosyasını çalıştırın.
+1. [Son sürümün](https://github.com/b061raporlama-hash/openstep/releases/latest) **Assets** bölümünden `OpenSteps-v1.0.0-win-x64.exe` dosyasını indirin.
+2. İndirdiğiniz dosyayı çalıştırın. Uygulama taşınabilirdir ve doğrudan EXE dosyasından başlatılır.
+3. ZIP paketini tercih ederseniz çıkarıp içindeki `OpenSteps.App.exe` dosyasını çalıştırın.
 
-**Gereksinim:** Windows 10 veya üzeri, x64. Yayınlanan paket .NET çalışma zamanını içerir; ayrıca .NET kurmanız gerekmez. Uygulama henüz kod imzalı olmadığı için Windows SmartScreen ilk açılışta uyarı gösterebilir. Sürümlerdeki `.sha256` dosyaları indirmelerin sağlama toplamlarını içerir.
+**Desteklenen işletim sistemi** Windows 11 x64. Taşınabilir paket .NET 10 çalışma zamanını içerir. Uygulama imzasız olduğu için Windows SmartScreen ilk açılışta uyarı gösterebilir. İndirdiğiniz EXE veya ZIP dosyasının SHA‑256 değerini aynı adlı `.sha256` dosyasıyla karşılaştırabilirsiniz.
 
 ## Nasıl kullanılır?
 
@@ -94,7 +94,7 @@ Yazı yazma eylemi algılanır, ancak yazılan karakterler saklanmaz. `Enter`, `
 
 ## Kaynaktan derleme
 
-Windows üzerinde **.NET 8 SDK** gereklidir. Proje C# ve WPF ile geliştirilir.
+Windows üzerinde [global.json](global.json) dosyasında belirtilen **.NET 10 SDK** sürümü gereklidir. Proje C# ve WPF ile geliştirilir.
 
 ```powershell
 dotnet build OpenSteps.sln
