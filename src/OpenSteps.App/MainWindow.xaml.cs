@@ -52,9 +52,10 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     private int _pendingTypingKeyCount;
     private bool _isRecording;
     private bool _isPaused;
+    private bool _hasSavedStoppedSession;
     private DateTimeOffset _recordingStartedAt;
     private AppSettings _settings = new();
-    private ScreenshotMode _screenshotMode = ScreenshotMode.FullDesktop;
+    private ScreenshotMode _screenshotMode = ScreenshotMode.ActiveMonitor;
     private bool _loadingSettings;
 
     public MainWindow()
@@ -86,6 +87,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     public ScreenshotModeOption[] ScreenshotModeOptions { get; } =
     [
+        new("Active Monitor", ScreenshotMode.ActiveMonitor),
         new("Full Desktop", ScreenshotMode.FullDesktop),
         new("Active Window", ScreenshotMode.ActiveWindow)
     ];
@@ -189,7 +191,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         ShowSessionEditor();
     }
 
-    private async Task StartRecordingAsync()
+    private async Task StartRecordingAsync(bool continueCurrentSession = false)
     {
         if (_isRecording || _recordingWork.IsStopping)
         {
@@ -197,7 +199,16 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
 
         await LoadSettingsAsync();
-        EnsureSession();
+        if (continueCurrentSession || !_hasSavedStoppedSession)
+        {
+            EnsureSession();
+        }
+        else
+        {
+            ResetSession();
+        }
+        _hasSavedStoppedSession = false;
+
         StopHooks();
         _isRecording = true;
         _isPaused = false;
@@ -620,6 +631,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             await FinalizePendingTypingAsync();
             await RemoveTrailingStopNoiseStepAsync();
             await SaveSessionAsync(showMessage: false);
+            _hasSavedStoppedSession = true;
             CloseRecordingIsland();
             RefreshRecordingStatus();
             if (wasCapturingExistingStep)
@@ -816,7 +828,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         _editorWindow?.Hide();
         Show();
         Activate();
-        await StartRecordingAsync();
+        await StartRecordingAsync(continueCurrentSession: true);
     }
 
     internal async Task ImportScreenshotForStepFromEditorAsync(object sender)
@@ -1199,7 +1211,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         _editorWindow?.Hide();
         Show();
         Activate();
-        await StartRecordingAsync();
+        await StartRecordingAsync(continueCurrentSession: true);
     }
 
     private async void MainWindow_Closing(object? sender, CancelEventArgs e)
@@ -1244,6 +1256,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     private void ResetSession()
     {
+        _hasSavedStoppedSession = false;
         var sessionId = Guid.NewGuid();
         var sessionDirectory = Path.Combine(_sessionStore.RootDirectory, sessionId.ToString("N"));
         _session = new RecordingSession

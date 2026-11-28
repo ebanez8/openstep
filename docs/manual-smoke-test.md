@@ -77,16 +77,24 @@ Use this checklist before demoing OpenSteps.
 1. Connect two monitors.
 2. Put Notepad on monitor 1.
 3. Put File Explorer or Settings on monitor 2.
-4. Start recording with screenshot mode set to **Full desktop**.
+4. Start recording with the default **Active monitor** mode.
 5. Click Notepad on monitor 1.
 6. Click File Explorer or Settings on monitor 2.
 7. Stop recording.
-8. Verify the screenshots and debug metadata reflect the clicked windows/monitors.
-9. Repeat with screenshot mode set to **Active window only** and verify screenshots capture the clicked app window when possible.
-10. Verify the click highlight appears in the correct place for click steps.
+8. Verify each screenshot shows only the monitor containing that click and the highlight is at the correct local position.
+9. Repeat with **Full desktop** and verify both monitors are captured.
+10. Repeat with **Active window** and verify screenshots capture the clicked app window when possible.
 11. Test a secondary monitor placed left of the primary if possible.
 12. Test different DPI scaling on the monitors if possible.
 13. Expand **Capture debug/status** and verify monitor device, bounds, screenshot size, and local click coordinates match the captured image.
+
+## Recording Session Lifecycle
+
+1. Record several steps, stop recording, and save the HTML guide.
+2. Start recording again from the recorder toolbar.
+3. Verify the new guide starts at step 1 and does not include the previous guide's steps.
+4. Open the previous guide from **Saved guides** and verify its steps and screenshots remain available.
+5. From an open guide's editor, choose **Record more steps** and verify new steps append to that guide.
 
 ## Known Capture Edge Cases
 

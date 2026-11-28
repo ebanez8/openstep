@@ -2,5 +2,5 @@ namespace OpenSteps.Core.Models;
 
 public sealed class AppSettings
 {
-    public ScreenshotMode ScreenshotMode { get; set; } = ScreenshotMode.FullDesktop;
+    public ScreenshotMode ScreenshotMode { get; set; } = ScreenshotMode.ActiveMonitor;
 }

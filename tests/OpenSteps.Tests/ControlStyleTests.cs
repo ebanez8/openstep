@@ -33,12 +33,13 @@ public sealed class ControlStyleTests
                     DisplayMemberPath = "DisplayName",
                     ItemsSource = new[]
                     {
+                        new { DisplayName = "Active Monitor" },
                         new { DisplayName = "Full Desktop" },
                         new { DisplayName = "Active Window" }
                     }
                 };
 
-                foreach (var (index, label) in new[] { (0, "Full Desktop"), (1, "Active Window") })
+                foreach (var (index, label) in new[] { (0, "Active Monitor"), (1, "Full Desktop"), (2, "Active Window") })
                 {
                     combo.SelectedIndex = index;
                     combo.Measure(new System.Windows.Size(200, 40));

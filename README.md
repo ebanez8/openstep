@@ -6,7 +6,7 @@ OpenSteps, masaüstünde yaptığınız işlemleri ekran görüntüleri ve tıkl
 
 Kaydı durdurduğunuzda rehberi doğrudan HTML olarak kaydedebilirsiniz. Ekran görüntüleri ve görüntüleyici aynı dosyanın içindedir; alıcı dosyayı Edge veya Chrome ile internet bağlantısı olmadan açabilir.
 
-[**Windows için indir**](https://github.com/b061raporlama-hash/openstep/releases/latest) · [Sürüm notları](docs/releases/v0.3.0.md) · [Hata bildir](https://github.com/b061raporlama-hash/openstep/issues)
+[**Windows için indir**](https://github.com/b061raporlama-hash/openstep/releases/latest) · [Sürüm notları](docs/releases/v0.4.0.md) · [Hata bildir](https://github.com/b061raporlama-hash/openstep/issues)
 
 <p align="center">
   <img src="img/current/html-viewer.png" alt="OpenSteps HTML çıktısı: solda adım listesi, ortada ekran görüntüsü, altta açıklama ve gezinme düğmeleri" width="1000" />
@@ -29,7 +29,7 @@ Kaydı durdurduğunuzda rehberi doğrudan HTML olarak kaydedebilirsiniz. Ekran g
 
 ### 1. İş akışını kaydedin
 
-Kayıt çubuğundaki **Capture** alanından tüm masaüstünü (**Full Desktop**) veya etkin pencereyi (**Active Window**) seçin. **Start recording** ile kaydı başlatın ve belgelemek istediğiniz işlemleri yapın.
+Kayıt çubuğundaki **Capture** alanında varsayılan olarak tıklama yapılan ekran (**Active Monitor**) seçilidir. İsterseniz tüm masaüstünü (**Full Desktop**) veya etkin pencereyi (**Active Window**) seçebilirsiniz. **Start recording** ile kaydı başlatın ve belgelemek istediğiniz işlemleri yapın.
 
 <p align="center">
   <img src="img/current/recorder.jpg" alt="OpenSteps kayıt çubuğu: yakalama modu, kaydı başlatma ve kaydedilmiş rehberlere erişim" width="780" />
@@ -41,7 +41,7 @@ Kayıt sırasında alt çubuk gizlenir. Ekranın üst ortasındaki küçük yüz
 
 ### 2. Kaydedin veya düzenleyin
 
-**Stop Recording** kaydı bitirir ve doğrudan HTML kaydetme penceresini açar. Kaydetme penceresini iptal etseniz de oturum bilgisayarınızda kalır. Düzenlemek için kayıt çubuğundaki **Saved guides** düğmesinden rehberi açın.
+**Stop Recording** kaydı bitirir ve doğrudan HTML kaydetme penceresini açar. Kaydetme penceresini iptal etseniz de oturum bilgisayarınızda kalır. Sonraki **Start recording** yeni bir rehber başlatır; önceki rehberler kayıt çubuğundaki **Saved guides** düğmesinden açılabilir. Düzenleyicideki **Record more steps** düğmesi açık rehbere devam eder.
 
 <p align="center">
   <img src="img/current/editor.jpg" alt="OpenSteps rehber düzenleyicisi: adım başlıkları, açıklamalar, ekran görüntüleri ve Export guide düğmesi" width="1000" />

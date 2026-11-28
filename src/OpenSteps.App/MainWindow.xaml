@@ -159,7 +159,7 @@
                           SelectedValue="{Binding ScreenshotMode, Mode=TwoWay}"
                           Width="158"
                           Style="{StaticResource PillComboBox}"
-                          ToolTip="Full desktop captures all visible monitors. Active window only captures the foreground window when possible and falls back to full desktop if needed." />
+                          ToolTip="Active monitor captures the monitor containing the click. Full desktop captures all visible monitors. Active window captures the foreground window when possible and falls back to full desktop if needed." />
 
                 <Rectangle Style="{StaticResource Divider}" />
 
