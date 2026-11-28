@@ -1500,15 +1500,6 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         {
             _trayPauseItem.Text = "Pause recording";
         }
-
-        try
-        {
-            _trayIcon.ShowBalloonTip(2200, "OpenSteps is recording", "Use the top recording island to stop and save HTML. Tray controls are also available.", WinForms.ToolTipIcon.None);
-        }
-        catch
-        {
-            // Balloon tips are best-effort.
-        }
     }
 
     private void HideRecordingTray()
