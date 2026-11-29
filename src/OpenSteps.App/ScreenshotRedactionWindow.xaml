@@ -1,7 +1,8 @@
 <Window x:Class="OpenSteps.App.ScreenshotRedactionWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Edit Screenshot" Height="760" Width="1080" MinHeight="560" MinWidth="760"
+        Language="{DynamicResource Loc.Culture}"
+        Title="{DynamicResource Loc.EditScreenshot}" Height="760" Width="1080" MinHeight="560" MinWidth="760"
         Background="{StaticResource AppBackgroundBrush}">
     <Grid>
         <Grid.RowDefinitions>
@@ -14,45 +15,42 @@
             <Border.Effect>
                 <DropShadowEffect Color="#9DB4BE" BlurRadius="16" ShadowDepth="2" Opacity="0.14" />
             </Border.Effect>
-            <DockPanel LastChildFill="False">
-                <WrapPanel DockPanel.Dock="Left" VerticalAlignment="Center">
-                    <TextBlock Text="Tool" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"
-                               VerticalAlignment="Center" Margin="0,0,10,0" />
-                    <Button x:Name="PixelateToolButton" Content="Pixel" ToolTip="Pixelate"
-                            Click="PixelateTool_Click"
-                            Padding="12,6" Margin="0,0,8,0" FontWeight="SemiBold" />
-                    <Button x:Name="RedCircleToolButton" Content="Circle" ToolTip="Draw red circle"
-                            Click="RedCircleTool_Click"
-                            Padding="12,6" Margin="0,0,8,0" />
-                    <Button x:Name="RectangleToolButton" Content="Rect" ToolTip="Draw rectangle"
-                            Click="RectangleTool_Click"
-                            Padding="12,6" Margin="0,0,8,0" />
-                    <Button x:Name="HighlightToolButton" Content="Highlight" ToolTip="Draw semi-transparent highlight"
-                            Click="HighlightTool_Click"
-                            Padding="12,6" Margin="0,0,8,0" />
-                    <Button x:Name="ArrowToolButton" Content="Arrow" ToolTip="Draw arrow"
-                            Click="ArrowTool_Click"
-                            Padding="12,6" Margin="0,0,8,0" />
-                    <Button x:Name="NumberToolButton" Content="1" ToolTip="Place numbered marker"
-                            Click="NumberTool_Click"
-                            Padding="12,6" Margin="0,0,8,0" />
-                    <Button x:Name="LetterToolButton" Content="A" ToolTip="Place letter marker"
-                            Click="LetterTool_Click"
-                            Padding="12,6" Margin="0,0,8,0" />
-                    <Button Content="Reset" ToolTip="Reset marker sequence"
-                            Click="ResetSequence_Click"
-                            Padding="12,6" Margin="0,0,8,0" />
-                    <Button Content="Crop" ToolTip="Crop screenshot" Click="Crop_Click"
-                            Padding="12,6" Margin="0,0,18,0" />
-                </WrapPanel>
+            <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                    <Button Content="&#xE7A7;" ToolTip="Undo" Click="Undo_Click"
+                    <Button Content="&#xE7A7;" ToolTip="{DynamicResource Loc.Undo}" AutomationProperties.Name="{DynamicResource Loc.Undo}" Click="Undo_Click"
                             Style="{StaticResource IconButton}" Margin="0,0,8,0" />
-                    <Button Content="&#xE894;" ToolTip="Clear all" Click="ClearAll_Click"
+                    <Button Content="&#xE894;" ToolTip="{DynamicResource Loc.ClearAll}" AutomationProperties.Name="{DynamicResource Loc.ClearAll}" Click="ClearAll_Click"
                             Style="{StaticResource IconButton}" Margin="0,0,8,0" />
-                    <Button Content="&#xE74E;" ToolTip="Save" Click="Save_Click"
+                    <Button Content="&#xE74E;" ToolTip="{DynamicResource Loc.Save}" AutomationProperties.Name="{DynamicResource Loc.Save}" Click="Save_Click"
                             Style="{StaticResource PrimaryIconButton}" />
                 </StackPanel>
+                <WrapPanel VerticalAlignment="Center">
+                    <TextBlock Text="{DynamicResource Loc.Tool}" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"
+                               VerticalAlignment="Center" Margin="0,0,10,0" />
+                    <Button x:Name="PixelateToolButton" Content="{DynamicResource Loc.Pixelate}" ToolTip="{DynamicResource Loc.PixelateHint}" AutomationProperties.Name="{DynamicResource Loc.Pixelate}"
+                            Click="PixelateTool_Click"
+                            Padding="12,6" Margin="0,0,8,0" FontWeight="SemiBold" />
+                    <Button x:Name="RedCircleToolButton" Content="{DynamicResource Loc.Circle}" ToolTip="{DynamicResource Loc.DrawRedCircle}" AutomationProperties.Name="{DynamicResource Loc.DrawRedCircle}"
+                            Click="RedCircleTool_Click"
+                            Padding="12,6" Margin="0,0,8,0" />
+                    <Button x:Name="RectangleToolButton" Content="{DynamicResource Loc.RectangleShort}" ToolTip="{DynamicResource Loc.DrawRectangle}" AutomationProperties.Name="{DynamicResource Loc.DrawRectangle}"
+                            Click="RectangleTool_Click"
+                            Padding="12,6" Margin="0,0,8,0" />
+                    <Button x:Name="HighlightToolButton" Content="{DynamicResource Loc.Highlight}" ToolTip="{DynamicResource Loc.DrawHighlight}" AutomationProperties.Name="{DynamicResource Loc.DrawHighlight}"
+                            Click="HighlightTool_Click"
+                            Padding="12,6" Margin="0,0,8,0" />
+                    <Button x:Name="ArrowToolButton" Content="{DynamicResource Loc.Arrow}" ToolTip="{DynamicResource Loc.DrawArrow}" AutomationProperties.Name="{DynamicResource Loc.DrawArrow}"
+                            Click="ArrowTool_Click"
+                            Padding="12,6" Margin="0,0,8,0" />
+                    <Button x:Name="NumberToolButton" Content="1" ToolTip="{DynamicResource Loc.NumberMarker}" AutomationProperties.Name="{DynamicResource Loc.NumberMarker}"
+                            Click="NumberTool_Click"
+                            Padding="12,6" Margin="0,0,8,0" />
+                    <Button x:Name="LetterToolButton" Content="A" ToolTip="{DynamicResource Loc.LetterMarker}" AutomationProperties.Name="{DynamicResource Loc.LetterMarker}"
+                            Click="LetterTool_Click"
+                            Padding="12,6" Margin="0,0,8,0" />
+                    <Button Content="{DynamicResource Loc.Crop}" ToolTip="{DynamicResource Loc.CropScreenshot}" AutomationProperties.Name="{DynamicResource Loc.CropScreenshot}" Click="Crop_Click"
+                            Padding="12,6" Margin="0,0,18,0" />
+                </WrapPanel>
             </DockPanel>
         </Border>
 

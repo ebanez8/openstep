@@ -2,6 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:OpenSteps.App"
+        Language="{DynamicResource Loc.Culture}"
         Title="OpenSteps" Width="1160" Height="780" MinWidth="940" MinHeight="620"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource AppBackgroundBrush}">
@@ -42,14 +43,14 @@
 
                 <Button Grid.Column="0"
                         Content="&#xE72B;"
-                        ToolTip="Back to recorder"
+                        ToolTip="{DynamicResource Loc.BackToRecorder}" AutomationProperties.Name="{DynamicResource Loc.BackToRecorder}"
                         Click="BackToRecorder_Click"
                         Style="{StaticResource IconButton}"
                         Width="36" Height="36"
                         Margin="0,0,16,0" />
 
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                    <TextBlock Text="GUIDE TITLE"
+                    <TextBlock Text="{DynamicResource Loc.GuideTitleCaption}"
                                Style="{StaticResource CaptionText}"
                                Margin="2,0,0,2" />
                     <TextBox x:Name="SessionTitleBox"
@@ -60,24 +61,28 @@
                              Foreground="{StaticResource TextPrimaryBrush}"
                              Padding="2,0"
                              MinHeight="30"
-                             ToolTip="Guide title"
+                             ToolTip="{DynamicResource Loc.GuideTitle}" AutomationProperties.Name="{DynamicResource Loc.GuideTitle}"
                              LostFocus="TextEdit_LostFocus"
                              TextChanged="SessionTitleBox_TextChanged" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                     <Button Content="&#xE7C8;"
-                            ToolTip="Record more steps"
+                            ToolTip="{DynamicResource Loc.RecordMore}" AutomationProperties.Name="{DynamicResource Loc.RecordMore}"
                             Click="RecordMore_Click"
                             Style="{StaticResource IconButton}"
                             Width="36" Height="36" />
                     <Button Content="&#xE74E;"
-                            ToolTip="Save"
+                            ToolTip="{DynamicResource Loc.Save}" AutomationProperties.Name="{DynamicResource Loc.Save}"
                             Click="SaveSession_Click"
                             Style="{StaticResource IconButton}"
                             Width="36" Height="36"
                             Margin="6,0,0,0" />
-                    <Button Click="ExportMarkdown_Click"
+                    <Button Content="&#xE713;"
+                            ToolTip="{DynamicResource Loc.Settings}" AutomationProperties.Name="{DynamicResource Loc.Settings}"
+                            Click="Settings_Click" Style="{StaticResource IconButton}"
+                            Width="36" Height="36" Margin="6,0,0,0" />
+                    <Button Click="ExportGuide_Click" AutomationProperties.Name="{DynamicResource Loc.ExportGuide}"
                             Margin="14,0,0,0"
                             Padding="16,0"
                             Height="36"
@@ -88,7 +93,7 @@
                                        FontSize="13"
                                        VerticalAlignment="Center"
                                        Margin="0,0,8,0" />
-                            <TextBlock Text="Export guide" VerticalAlignment="Center" />
+                            <TextBlock Text="{DynamicResource Loc.ExportGuide}" VerticalAlignment="Center" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -115,11 +120,11 @@
                                    HorizontalAlignment="Center"
                                    VerticalAlignment="Center" />
                     </Border>
-                    <TextBlock Text="No steps yet"
+                    <TextBlock Text="{DynamicResource Loc.NoStepsYet}"
                                Style="{StaticResource HeadingText}"
                                HorizontalAlignment="Center"
                                Margin="0,18,0,4" />
-                    <TextBlock Text="Click ‘Record more steps’ to start capturing."
+                    <TextBlock Text="{DynamicResource Loc.RecordMoreHint}"
                                Style="{StaticResource SubtleText}"
                                HorizontalAlignment="Center" />
                 </StackPanel>
@@ -185,9 +190,9 @@
 
                                             <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
                                                 <Border Style="{StaticResource Chip}">
-                                                    <TextBlock Text="{Binding ActionType}" Style="{StaticResource ChipText}" />
+                                                    <TextBlock Text="{Binding ActionType, Converter={StaticResource LocalizedValue}}" Style="{StaticResource ChipText}" />
                                                 </Border>
-                                                <TextBlock Text="{Binding Index, StringFormat=Step {0}}"
+                                                <TextBlock Text="{Binding Index, Converter={StaticResource LocalizedValue}, ConverterParameter=StepNumber}"
                                                            Foreground="{StaticResource TextMutedBrush}"
                                                            FontSize="12"
                                                            VerticalAlignment="Center"
@@ -196,21 +201,21 @@
 
                                             <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                                                 <Button Content="&#xE70F;"
-                                                        ToolTip="Edit screenshot"
+                                                        ToolTip="{DynamicResource Loc.EditScreenshot}" AutomationProperties.Name="{DynamicResource Loc.EditScreenshot}"
                                                         Click="EditScreenshot_Click"
                                                         Style="{StaticResource IconButton}" />
                                                 <Button Content="&#xE722;"
-                                                        ToolTip="Capture new screenshot for this step"
+                                                        ToolTip="{DynamicResource Loc.CaptureNewScreenshot}" AutomationProperties.Name="{DynamicResource Loc.CaptureNewScreenshot}"
                                                         Click="CaptureStepScreenshot_Click"
                                                         Style="{StaticResource IconButton}"
                                                         Margin="4,0,0,0" />
                                                 <Button Content="&#xE8E5;"
-                                                        ToolTip="Import replacement screenshot"
+                                                        ToolTip="{DynamicResource Loc.ImportScreenshot}" AutomationProperties.Name="{DynamicResource Loc.ImportScreenshot}"
                                                         Click="ImportScreenshot_Click"
                                                         Style="{StaticResource IconButton}"
                                                         Margin="4,0,0,0" />
                                                 <Button Content="&#xE77F;"
-                                                        ToolTip="Paste replacement screenshot"
+                                                        ToolTip="{DynamicResource Loc.PasteScreenshot}" AutomationProperties.Name="{DynamicResource Loc.PasteScreenshot}"
                                                         Click="PasteScreenshot_Click"
                                                         Style="{StaticResource IconButton}"
                                                         Margin="4,0,0,0" />
@@ -219,16 +224,16 @@
                                                            VerticalAlignment="Center"
                                                            Margin="8,0" />
                                                 <Button Content="&#xECC8;"
-                                                        ToolTip="Insert manual step below"
+                                                        ToolTip="{DynamicResource Loc.InsertManualStep}" AutomationProperties.Name="{DynamicResource Loc.InsertManualStep}"
                                                         Click="InsertManualStepBelow_Click"
                                                         Style="{StaticResource IconButton}" />
                                                 <Button Content="&#xE74A;"
-                                                        ToolTip="Move up"
+                                                        ToolTip="{DynamicResource Loc.MoveUp}" AutomationProperties.Name="{DynamicResource Loc.MoveUp}"
                                                         Click="MoveStepUp_Click"
                                                         Style="{StaticResource IconButton}"
                                                         Margin="4,0,0,0" />
                                                 <Button Content="&#xE74B;"
-                                                        ToolTip="Move down"
+                                                        ToolTip="{DynamicResource Loc.MoveDown}" AutomationProperties.Name="{DynamicResource Loc.MoveDown}"
                                                         Click="MoveStepDown_Click"
                                                         Style="{StaticResource IconButton}"
                                                         Margin="4,0,0,0" />
@@ -237,7 +242,7 @@
                                                            VerticalAlignment="Center"
                                                            Margin="8,0" />
                                                 <Button Content="&#xE74D;"
-                                                        ToolTip="Delete step"
+                                                        ToolTip="{DynamicResource Loc.DeleteStep}" AutomationProperties.Name="{DynamicResource Loc.DeleteStep}"
                                                         Click="DeleteStep_Click"
                                                         Style="{StaticResource DangerIconButton}" />
                                             </StackPanel>
@@ -260,7 +265,7 @@
                                                     HorizontalAlignment="Left"
                                                     VerticalAlignment="Top">
                                                 <Grid>
-                                                    <Image Source="{Binding EffectiveScreenshotPath, Converter={StaticResource FileImageConverter}}"
+                                                    <Image Source="{Binding EffectiveScreenshotPath, Converter={StaticResource FileImageConverter}, ConverterParameter=640}"
                                                            Stretch="Uniform" />
 
                                                     <!--  Redacted badge  -->
@@ -287,7 +292,7 @@
                                                                        Foreground="White"
                                                                        VerticalAlignment="Center"
                                                                        Margin="0,0,5,0" />
-                                                            <TextBlock Text="Redacted"
+                                                            <TextBlock Text="{DynamicResource Loc.Redacted}"
                                                                        FontSize="10.5"
                                                                        FontWeight="SemiBold"
                                                                        Foreground="White"
@@ -296,7 +301,7 @@
                                                     </Border>
 
                                                     <Button Content="&#xE890;"
-                                                            ToolTip="View screenshot"
+                                                            ToolTip="{DynamicResource Loc.ViewScreenshot}" AutomationProperties.Name="{DynamicResource Loc.ViewScreenshot}"
                                                             Click="ViewScreenshot_Click"
                                                             Style="{StaticResource IconButton}"
                                                             Background="#CCFFFFFF"
@@ -313,6 +318,7 @@
                                                 </Grid.RowDefinitions>
 
                                                 <TextBox Grid.Row="0"
+                                                         AutomationProperties.Name="{DynamicResource Loc.StepTitle}"
                                                          Text="{Binding UserTitle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                          TextChanged="StepTextChanged"
                                                          LostFocus="TextEdit_LostFocus"
@@ -320,6 +326,7 @@
                                                          FontWeight="SemiBold" />
 
                                                 <TextBox Grid.Row="1"
+                                                         AutomationProperties.Name="{DynamicResource Loc.StepDescription}"
                                                          Text="{Binding UserDescription, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                          TextChanged="StepTextChanged"
                                                          LostFocus="TextEdit_LostFocus"

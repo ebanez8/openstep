@@ -16,7 +16,7 @@ public partial class ExportResultWindow : Window
             ? result.ExportFolder
             : string.Join(Environment.NewLine, result.OutputPaths);
         WarningsTextBox.Text = result.Warnings.Count == 0
-            ? "No warnings."
+            ? AppText.Current.Text.Get("NoWarnings")
             : string.Join(Environment.NewLine, result.Warnings);
         WarningsCount.Text = result.Warnings.Count == 0
             ? string.Empty
@@ -34,7 +34,7 @@ public partial class ExportResultWindow : Window
 
     private void CopyPath_Click(object sender, RoutedEventArgs e)
     {
-        System.Windows.Clipboard.SetText(_result.ExportFolder);
+        System.Windows.Clipboard.SetText(_result.SingleHtmlPath);
     }
 
     private void Close_Click(object sender, RoutedEventArgs e)

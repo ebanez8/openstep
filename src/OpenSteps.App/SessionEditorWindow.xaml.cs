@@ -58,14 +58,19 @@ public partial class SessionEditorWindow : Window
         await _controller.StartRecordingFromEditorAsync();
     }
 
+    private void Settings_Click(object sender, RoutedEventArgs e)
+    {
+        _controller.ShowSettings(this);
+    }
+
     private async void SaveSession_Click(object sender, RoutedEventArgs e)
     {
         await _controller.SaveSessionFromEditorAsync();
     }
 
-    private async void ExportMarkdown_Click(object sender, RoutedEventArgs e)
+    private async void ExportGuide_Click(object sender, RoutedEventArgs e)
     {
-        await _controller.ExportMarkdownFromEditorAsync();
+        await _controller.ExportGuideFromEditorAsync();
     }
 
     private void ViewScreenshot_Click(object sender, RoutedEventArgs e)

@@ -94,6 +94,11 @@ public sealed class ScreenshotService
                 }
             }
 
+            if (requestedMode == ScreenshotMode.ActiveMonitor)
+            {
+                return CaptureLegacy(sessionDirectory, fileName, clickX, clickY, ScreenshotCaptureMode.MonitorContainingClick, drawHighlight, cancellationToken);
+            }
+
             return CaptureFullDesktop(sessionDirectory, fileName, clickX, clickY, drawHighlight, cancellationToken);
         }, cancellationToken);
     }
@@ -212,6 +217,7 @@ public sealed class ScreenshotService
         var bounds = GetCaptureBounds(captureMode, monitor);
         var (localClickX, localClickY) = MonitorCoordinateMapper.ToLocalPoint(clickX, clickY, bounds.Left, bounds.Top);
         var highlightInside = ScreenshotCoordinateMapper.IsInsideCapturedBounds(localClickX, localClickY, bounds.Width, bounds.Height);
+        var screenshotMode = captureMode == ScreenshotCaptureMode.MonitorContainingClick ? ScreenshotMode.ActiveMonitor : ScreenshotMode.FullDesktop;
         var filePath = Path.Combine(sessionDirectory, fileName);
 
         using var bitmap = new Bitmap(bounds.Width, bounds.Height, PixelFormat.Format32bppArgb);
@@ -238,8 +244,8 @@ public sealed class ScreenshotService
             LocalClickY = localClickY,
             ScreenshotWidth = bitmap.Width,
             ScreenshotHeight = bitmap.Height,
-            RequestedScreenshotMode = ScreenshotMode.FullDesktop,
-            ActualScreenshotMode = ScreenshotMode.FullDesktop,
+            RequestedScreenshotMode = screenshotMode,
+            ActualScreenshotMode = screenshotMode,
             UsedScreenshotFallback = false,
             CapturedBounds = new ScreenBounds(bounds.Left, bounds.Top, bounds.Width, bounds.Height),
             GlobalClickX = clickX,

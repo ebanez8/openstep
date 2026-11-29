@@ -4,7 +4,6 @@ using System.Windows.Input;
 using System.Windows.Media.Imaging;
 using WpfMouseEventArgs = System.Windows.Input.MouseEventArgs;
 using WpfPoint = System.Windows.Point;
-using WinForms = System.Windows.Forms;
 
 namespace OpenSteps.App;
 
@@ -62,7 +61,7 @@ public partial class CropWindow : Window
     {
         if (_selection is not { Width: > 1, Height: > 1 } selection)
         {
-            WinForms.MessageBox.Show("Select an area to crop first.", "OpenSteps", WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Information);
+            LocalizedDialog.Show(this, AppText.Current.Text.Get("SelectCropArea"));
             return;
         }
 

@@ -1,147 +1,116 @@
 # OpenSteps
 
-> [!WARNING]
-> OpenSteps is an early Windows beta. It is usable for local workflow capture, but you should review every screenshot before sharing or exporting a guide.
+**Windows’ta iş akışınızı kaydedin, adımları düzenleyin ve tek bir HTML dosyasıyla paylaşın.**
 
-<p align="center"><strong>A Windows-native recorder for turning desktop workflows into clean step-by-step guides.</strong></p>
+OpenSteps, ekran görüntüleri ve tıklamalarla adım adım rehber hazırlayan açık kaynaklı bir Windows uygulamasıdır. Paylaştığınız rehber Edge veya Chrome’da çevrimdışı açılır.
 
-OpenSteps records what you do on Windows, captures screenshots and click context, then turns the result into an editable guide you can export as Markdown or HTML. It is built for support docs, onboarding notes, internal SOPs, QA repro steps, and tutorials where you want a local tool instead of a cloud recorder.
-
-<p align="center">
-  <img src="img/initial.png" alt="OpenSteps before recording" width="720" />
-  <br />
-  <em>OpenSteps before recording</em>
-</p>
+[**Windows için indir**](https://github.com/b061raporlama-hash/openstep/releases/latest) · [Sürüm notları](docs/releases/v1.1.1.md) · [Hata bildir](https://github.com/b061raporlama-hash/openstep/issues)
 
 <p align="center">
-  <img src="img/guide.png" alt="OpenSteps guide editor" width="720" />
-  <br />
-  <em>Editing a captured guide</em>
+  <a href="img/current/html-guide.png"><img src="img/current/html-guide.png" alt="OpenSteps HTML rehberinde adım listesi, Not Defteri’ndeki örnek iş akışı ve gezinme düğmeleri" /></a>
 </p>
 
-## What It Does
+[HTML görüntüleyicisini tam boy aç](img/current/html-guide.png)
 
-- Records desktop workflows with global click, right-click, and double-click capture.
-- Captures screenshots, click highlights, active-window metadata, and UI Automation context.
-- Supports full-desktop screenshots or active-window-only screenshots.
-- Skips OpenSteps UI, taskbar, and system-tray clicks so recordings stay focused on the real workflow.
-- Saves recordings locally as editable sessions.
-- Lets you rename guides, edit step titles and descriptions, reorder steps, delete steps, and insert manual steps.
-- Lets you capture a screenshot for a manual step.
-- Supports screenshot redaction, cropping, annotations, and screenshot replacement before export.
-- Collapses long step cards so larger recordings are easier to edit.
-- Exports portable Markdown or HTML guides with relative image links.
+**Not Defteri’ndeki örnek iş akışı**
 
-## Why It Exists
+1. Kaydı başlatın.
+2. Adımları düzenleyin.
+3. Rehberi HTML olarak paylaşın.
 
-Windows Steps Recorder was useful, but it is dated and limited. OpenSteps is a modern local-first replacement for people who need to document Windows workflows quickly without uploading screenshots, installing a browser extension, or using a SaaS account.
+> [!NOTE]
+> Arayüz varsayılan olarak Windows’un görüntüleme dilini izler. Kayıt çubuğunda veya rehber düzenleyicisinde **Ayarlar → Uygulama dili** bölümünden **Sistem dili**, **Türkçe** veya **English** seçebilirsiniz. HTML rehberi, dışa aktarma sırasında seçili olan dili kullanır.
 
-OpenSteps is especially useful for:
+## İndir ve çalıştır
 
-- IT support guides.
-- Internal process documentation.
-- QA reproduction steps.
-- Customer support walkthroughs.
-- Training and onboarding material.
-- Personal notes for repeated desktop tasks.
+1. [Son sürümün](https://github.com/b061raporlama-hash/openstep/releases/latest) **Assets** bölümünden `OpenSteps-v1.1.1-win-x64.exe` dosyasını indirin.
+2. İndirdiğiniz dosyayı çalıştırın. Uygulama taşınabilirdir ve doğrudan EXE dosyasından başlatılır.
+3. ZIP paketini tercih ederseniz çıkarıp içindeki `OpenSteps.App.exe` dosyasını çalıştırın.
 
-## Download
+**Desteklenen işletim sistemi** Windows 11 x64. Taşınabilir paket .NET 10 çalışma zamanını içerir. Uygulama imzasız olduğu için Windows SmartScreen ilk açılışta uyarı gösterebilir. İndirdiğiniz EXE veya ZIP dosyasının SHA‑256 değerini aynı adlı `.sha256` dosyasıyla karşılaştırabilirsiniz.
 
-Download the latest `OpenSteps-*-win-x64.zip` from [GitHub Releases](https://github.com/ebanez8/openstep/releases), extract it, and run:
+## Nasıl kullanılır?
 
-```text
-OpenSteps.App.exe
-```
+### 1. İş akışını kaydedin
 
-The Windows x64 release is self-contained, so the .NET runtime does not need to be installed separately.
+Kayıt çubuğunda **Yakalama** menüsünden **Etkin Ekran**, **Tüm Masaüstü** veya **Etkin Pencere** seçin. Varsayılan **Etkin Ekran**, tıkladığınız ekranı yakalar. **Kaydı başlat** düğmesine basın ve belgelemek istediğiniz işlemleri yapın.
 
-OpenSteps is not code-signed yet. Windows SmartScreen may warn on first launch.
+<p align="center">
+  <a href="img/current/recorder.png"><img src="img/current/recorder.png" alt="OpenSteps kayıt çubuğunda Etkin Pencere modu ve kaydı başlatma düğmesi" /></a>
+</p>
 
-## Export
+Kayıt sırasında alt çubuk gizlenir. Ekranın üstündeki yüzen kontrol adım sayısını ve **Kaydı Durdur** düğmesini gösterir. OpenSteps sol, sağ ve çift tıklamaları ekran görüntüsü, tıklama işareti ve uygulamanın sağladığı arayüz bilgileriyle kaydeder. OpenSteps’in kendi arayüzüne, görev çubuğuna ve sistem tepsisine yapılan tıklamalar filtrelenir.
 
-OpenSteps exports a portable folder containing the guide file and ordered screenshots:
+### 2. Kaydedin veya düzenleyin
 
-```text
-Exported Guide/
-guide.md
-guide.html
-images/
-step-001.png
-step-002.png
-step-003.png
-```
+**Kaydı Durdur** düğmesi HTML kaydetme penceresini açar. Bu pencereyi iptal etseniz de oturum bilgisayarınızda kalır. Önceki oturumu düzenlemek için kayıt çubuğundaki **Kayıtlı rehberler** düğmesini kullanın. Açık rehbere kayıt eklemek için düzenleyicide **Daha fazla adım kaydet** düğmesine basın.
 
-Markdown and HTML exports use relative links such as:
+<p align="center">
+  <a href="img/current/editor.png"><img src="img/current/editor.png" alt="OpenSteps rehber düzenleyicisinde adım başlıkları, açıklamalar, ekran görüntüleri ve Rehberi dışa aktar düğmesi" /></a>
+</p>
 
-```markdown
-![Step 1](images/step-001.png)
-```
+Düzenleyicide şunları yapabilirsiniz:
 
-The exported guide does not link back to `%LOCALAPPDATA%`, so you can move or share the export folder as a self-contained guide.
+- Rehberin ve adımların başlıklarını, adım açıklamalarını değiştirin.
+- Adımları yeniden sıralayın, silin veya elle yeni adım ekleyin.
+- Ekran görüntülerini kırpın ve hassas alanları gizleyin.
+- Dikdörtgen, ok, yarı saydam vurgu ve sıralı sayı/harf işaretleri ekleyin.
+- Yanlış yakalanan bir görüntüyü dosyadan içe aktararak veya panodan yapıştırarak değiştirin.
 
-## Privacy
+OpenSteps görsel düzenlemelerini yeni bir PNG kopyasına kaydeder. Düzenlenmiş rehberi **Rehberi dışa aktar** ile tekrar HTML olarak kaydedebilirsiniz.
 
-OpenSteps runs locally. It does not require an account, does not upload screenshots, and does not include telemetry.
+### 3. Tek dosyayla paylaşın
 
-Recordings are saved under:
+Kaydettiğiniz `.html` dosyası ekran görüntülerini, açıklamaları ve görüntüleyiciyi birlikte içerir. Ayrı bir görsel klasörü veya OpenSteps kurulumu gerektirmez.
+
+| HTML görüntüleyicisinde | Kullanım |
+| --- | --- |
+| Adım listesi ve küçük önizlemeler | İstediğiniz adıma doğrudan geçin; listeyi gizleyip açın. |
+| Önceki / Sonraki | Düğmelerle veya klavyenin `←` / `→` tuşlarıyla ilerleyin. |
+| İlk / son adım | `Home` / `End` tuşlarını kullanın. |
+| Yakınlaştırma ve sığdırma | Görüntünün ayrıntılarını inceleyin, ardından ekrana sığdırın. |
+| Tam ekran ve slayt gösterisi | Rehberi sunum şeklinde, adımları elle ilerleterek gösterin. |
+
+## Yerel kayıt ve gizlilik
+
+OpenSteps hesap gerektirmez, ekran görüntülerini sunucuya yüklemez ve telemetri içermez. Oturumlar şu klasörde tutulur:
 
 ```text
 %LOCALAPPDATA%\OpenSteps\Sessions
 ```
 
-Each saved session contains a `session.json` file and local screenshots. You can reopen, rename, edit, delete, and export sessions again.
+Her oturumda bir `session.json` dosyası ve ekran görüntüleri bulunur. **Kayıtlı rehberler** üzerinden oturumları yeniden açabilir, düzenleyebilir, silebilir ve tekrar dışa aktarabilirsiniz.
 
-Screenshot modes affect how much screen content is captured:
+Etkin pencere yakalanamazsa uygulama tüm masaüstü görüntüsüne geri dönebilir. Ekran görüntüleri ve pencere/arayüz bilgileri özel veriler içerebilir; paylaşacağınız rehberi kontrol edin ve gerektiğinde kırpma veya gizleme araçlarını kullanın.
 
-- **Full desktop** captures all visible monitors.
-- **Active window only** captures the foreground window when possible.
+Yazı yazma eylemi algılanır, ancak yazılan karakterler saklanmaz. `Enter`, `Tab` ve `Ctrl+S` gibi tuşlar veya kısayollar adım olarak kaydedilebilir. Yazdığınız metin yine de ekran görüntüsünde görünebilir.
 
-If active-window capture fails, OpenSteps falls back to full-desktop capture so the step is not lost. Screenshots can still contain private data, so review every step before sharing a guide. Use crop and redaction to remove irrelevant or sensitive areas.
+## Bilinen sınırlar
 
-The guide editor can import or paste a replacement screenshot when active-window capture grabs the wrong image. Screenshot annotations include rectangles, arrows, semi-transparent highlights, and sequential number or letter markers. Annotation edits are baked into a new PNG copy in the session images folder, so the original captured screenshot is not overwritten.
+- Yönetici olarak çalışan uygulamalar, OpenSteps aynı yetkiyle çalışmıyorsa yakalama veya arayüz bilgilerine erişimi engelleyebilir.
+- Bazı uygulamalar yeterli arayüz bilgisi sağlamaz; otomatik adım başlıklarını düzenlemek gerekebilir.
+- Etkin pencerenin sınırları, tam ekran uygulamalar ve korumalı içerik ekran yakalamayı etkileyebilir.
+- Masaüstü uygulamasının mevcut dışa aktarma akışı tek dosyalık HTML üretir.
 
-OpenSteps detects that typing happened, but it does not store typed characters by default. Safe keys such as `Enter`, `Tab`, and shortcuts like `Ctrl+S` may be recorded as documentation steps. Password and secure fields are treated cautiously.
+## Kaynaktan derleme
 
-## Build From Source
-
-Requirements:
-
-- Windows 10 or newer.
-- .NET 8 SDK with Windows Desktop runtime.
-
-Build and run:
+Windows üzerinde [global.json](global.json) dosyasında belirtilen **.NET 10 SDK** sürümü gereklidir. Proje C# ve WPF ile geliştirilir.
 
 ```powershell
 dotnet build OpenSteps.sln
 dotnet run --project src\OpenSteps.App\OpenSteps.App.csproj
 ```
 
-Run tests:
+Testleri çalıştırmak için:
 
 ```powershell
 dotnet test OpenSteps.sln
 ```
 
-## Known Limits
+Depoda `OpenSteps.App` masaüstü arayüzünü, `OpenSteps.Capture` Windows yakalama katmanını, `OpenSteps.Core` oturum ve dışa aktarma işlemlerini içerir. Katkı yapmadan önce [AGENTS.md](AGENTS.md) kurallarını ve arayüz/yakalama değişiklikleri için [elle doğrulama adımlarını](docs/manual-smoke-test.md) inceleyin.
 
-- Elevated/admin apps may block hooks, screenshots, or metadata unless OpenSteps is also elevated.
-- Some apps expose little or no UI Automation metadata; screenshots and click coordinates should still work.
-- Active-window capture depends on Windows reporting usable window bounds.
-- Full-screen apps and protected content may interfere with screenshot capture.
-- Active-window capture may fall back to full-desktop capture when a window cannot be captured safely.
-- The app is Windows-first and currently targets local desktop workflows only.
+## Projenin kökeni ve lisans
 
-## Roadmap
+Bu depo, [ebanez8/openstep](https://github.com/ebanez8/openstep) projesinden çatallanmıştır. Tek dosyalık etkileşimli HTML rehberi, Türkçe görüntüleyici kontrolleri ve yüzen kayıt kontrolü bu çatalda geliştirilmiştir. Ekran görüntüleri OpenSteps v1.1.1’den alınmıştır.
 
-- More reliable capture around unusual shell surfaces.
-- Better generated titles from UI Automation metadata.
-- More editor polish for long guides.
-- Richer HTML export styling.
-
-## Contributing
-
-See [AGENTS.md](AGENTS.md) for repository guidelines. Keep changes focused, add tests for core behavior, and include manual verification notes for capture or WPF UI changes.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+MIT lisansı ile dağıtılır. Kaynak projenin ve katkı sahiplerinin lisans bildirimi [LICENSE](LICENSE) dosyasında korunur.

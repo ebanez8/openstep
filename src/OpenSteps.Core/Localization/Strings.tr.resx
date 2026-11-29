@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ActionClick" xml:space="preserve"><value>Tıklama</value></data>
+  <data name="ActionDoubleClick" xml:space="preserve"><value>Çift tıklama</value></data>
+  <data name="ActionManual" xml:space="preserve"><value>Elle eklenen</value></data>
+  <data name="ActionRightClick" xml:space="preserve"><value>Sağ tıklama</value></data>
+  <data name="ActionShortcut" xml:space="preserve"><value>Kısayol</value></data>
+  <data name="ActionSpecialKey" xml:space="preserve"><value>Özel tuş</value></data>
+  <data name="ActionTextEntry" xml:space="preserve"><value>Metin girişi</value></data>
+  <data name="ActiveMonitor" xml:space="preserve"><value>Etkin Ekran</value></data>
+  <data name="ActiveWindow" xml:space="preserve"><value>Etkin Pencere</value></data>
+  <data name="AllFiles" xml:space="preserve"><value>Tüm dosyalar</value></data>
+  <data name="AppLanguage" xml:space="preserve"><value>Uygulama dili</value></data>
+  <data name="Apply" xml:space="preserve"><value>Uygula</value></data>
+  <data name="Arrow" xml:space="preserve"><value>Ok</value></data>
+  <data name="BackToRecorder" xml:space="preserve"><value>Kayıt çubuğuna dön</value></data>
+  <data name="Cancel" xml:space="preserve"><value>İptal</value></data>
+  <data name="CaptureModeHint" xml:space="preserve"><value>Etkin ekran, tıkladığınız ekranı yakalar. Tüm masaüstü, görünür ekranların tamamını yakalar. Etkin pencere, öndeki pencereyi yakalar. Bu mümkün olmazsa tüm masaüstünü yakalar.</value></data>
+  <data name="CaptureNewScreenshot" xml:space="preserve"><value>Bu adım için yeni ekran görüntüsü yakala</value></data>
+  <data name="CaptureTestStep" xml:space="preserve"><value>Deneme adımı yakala</value></data>
+  <data name="Capture" xml:space="preserve"><value>Yakalama</value></data>
+  <data name="ChooseScreenshot" xml:space="preserve"><value>Yeni ekran görüntüsü seç</value></data>
+  <data name="Circle" xml:space="preserve"><value>Daire</value></data>
+  <data name="ClearAll" xml:space="preserve"><value>Tümünü temizle</value></data>
+  <data name="ClipboardEmpty" xml:space="preserve"><value>Panoda görsel yok.</value></data>
+  <data name="Close" xml:space="preserve"><value>Kapat</value></data>
+  <data name="ConfirmDeleteGuide" xml:space="preserve"><value>“{0}” silinsin mi?&#10;&#10;Bu işlem kayıt klasörünü bu bilgisayardan siler.</value></data>
+  <data name="CopyPath" xml:space="preserve"><value>Yolu kopyala</value></data>
+  <data name="CreatedFile" xml:space="preserve"><value>OLUŞTURULAN DOSYA</value></data>
+  <data name="CropFailed" xml:space="preserve"><value>Ekran görüntüsü kırpılamadı.&#10;{0}</value></data>
+  <data name="CropScreenshot" xml:space="preserve"><value>Ekran Görüntüsünü Kırp</value></data>
+  <data name="Crop" xml:space="preserve"><value>Kırp</value></data>
+  <data name="DeleteGuide" xml:space="preserve"><value>Rehberi sil</value></data>
+  <data name="DeleteStep" xml:space="preserve"><value>Adımı sil</value></data>
+  <data name="DragToMove" xml:space="preserve"><value>Taşımak için sürükleyin</value></data>
+  <data name="DrawArrow" xml:space="preserve"><value>Ok çiz</value></data>
+  <data name="DrawHighlight" xml:space="preserve"><value>Yarı saydam vurgu çiz</value></data>
+  <data name="DrawRectangle" xml:space="preserve"><value>Dikdörtgen çiz</value></data>
+  <data name="DrawRedCircle" xml:space="preserve"><value>Kırmızı daire çiz</value></data>
+  <data name="EditScreenshotFailed" xml:space="preserve"><value>Ekran görüntüsü düzenlenemedi.&#10;{0}</value></data>
+  <data name="EditScreenshot" xml:space="preserve"><value>Ekran görüntüsünü düzenle</value></data>
+  <data name="EmptyCrop" xml:space="preserve"><value>Seçilen alan boş.</value></data>
+  <data name="English" xml:space="preserve"><value>English</value></data>
+  <data name="ExportComplete" xml:space="preserve"><value>Dışa aktarma tamamlandı</value></data>
+  <data name="ExportFailed" xml:space="preserve"><value>Dışa aktarma başarısız oldu.&#10;{0}</value></data>
+  <data name="ExportGuide" xml:space="preserve"><value>Rehberi dışa aktar</value></data>
+  <data name="Feedback" xml:space="preserve"><value>Geri bildirim</value></data>
+  <data name="FeedbackOpenFailed" xml:space="preserve"><value>E-posta uygulaması açılamadı. Ayarlar’da gösterilen adresi e-posta uygulamanıza elle girebilirsiniz.</value></data>
+  <data name="FullDesktop" xml:space="preserve"><value>Tüm Masaüstü</value></data>
+  <data name="GuideDefaultTitle" xml:space="preserve"><value>OpenSteps Rehberi {0:yyyy-MM-dd HH.mm}</value></data>
+  <data name="GuideTitleCaption" xml:space="preserve"><value>REHBER BAŞLIĞI</value></data>
+  <data name="GuideTitleFallback" xml:space="preserve"><value>OpenSteps Rehberi</value></data>
+  <data name="GuideTitle" xml:space="preserve"><value>Rehber başlığı</value></data>
+  <data name="Highlight" xml:space="preserve"><value>Vurgula</value></data>
+  <data name="HtmlArrowHint" xml:space="preserve"><value>tuşları ile gezinebilirsiniz</value></data>
+  <data name="HtmlCloseList" xml:space="preserve"><value>Adım listesini kapat</value></data>
+  <data name="HtmlExitFullscreen" xml:space="preserve"><value>Tam ekrandan çık</value></data>
+  <data name="HtmlFile" xml:space="preserve"><value>HTML dosyası</value></data>
+  <data name="HtmlFitTitle" xml:space="preserve"><value>Ekrana sığdır</value></data>
+  <data name="HtmlFit" xml:space="preserve"><value>Sığdır</value></data>
+  <data name="HtmlFullscreenError" xml:space="preserve"><value>Tam ekran başlatılamadı. HTML dosyasını indirip doğrudan Chrome veya Edge ile açarak tekrar deneyin.</value></data>
+  <data name="HtmlFullscreen" xml:space="preserve"><value>Tam ekran</value></data>
+  <data name="HtmlGuideReady" xml:space="preserve"><value>HTML rehberiniz hazır.</value></data>
+  <data name="HtmlHelpHeading" xml:space="preserve"><value>Kayıtta gezinme</value></data>
+  <data name="HtmlHelpNavigation" xml:space="preserve"><value>Önceki / Sonraki düğmeleri, sol taraftaki adımlar veya klavyenin ← / → tuşlarını kullanın. Home ilk, End son adıma gider.</value></data>
+  <data name="HtmlHelpOffline" xml:space="preserve"><value>Açıklamalar OpenSteps kaydından alınmıştır. Bu dosya internet bağlantısı olmadan çalışır.</value></data>
+  <data name="HtmlHelpZoom" xml:space="preserve"><value>Görsele tıklayarak veya + / − ile yakınlaştırın. Sığdır düğmesi ve Esc tuşu görseli ekrana sığdırır. Tam ekran için tarayıcınızın F11 tuşunu da kullanabilirsiniz.</value></data>
+  <data name="HtmlHelp" xml:space="preserve"><value>Kullanım bilgisi</value></data>
+  <data name="HtmlImageZoom" xml:space="preserve"><value>Görsel yakınlaştırma</value></data>
+  <data name="HtmlMissingImage" xml:space="preserve"><value>Bu adımda ekran görüntüsü yok</value></data>
+  <data name="HtmlMissingScreenshot" xml:space="preserve"><value>{0}. adımın ekran görüntüsü bulunamadığı için atlandı.</value></data>
+  <data name="HtmlMissingThumbnail" xml:space="preserve"><value>Görsel yok</value></data>
+  <data name="HtmlNext" xml:space="preserve"><value>Sonraki</value></data>
+  <data name="HtmlNoScript" xml:space="preserve"><value>Adımları görüntülemek için tarayıcınızda JavaScript etkin olmalıdır. İnternet bağlantısı gerekmez.</value></data>
+  <data name="HtmlNoSteps" xml:space="preserve"><value>Bu kayıtta adım bulunmuyor.</value></data>
+  <data name="HtmlOpenList" xml:space="preserve"><value>Adım listesini aç</value></data>
+  <data name="HtmlPrevious" xml:space="preserve"><value>Önceki</value></data>
+  <data name="HtmlRecordedSteps" xml:space="preserve"><value>Kaydedilen adımlar</value></data>
+  <data name="HtmlSlideshow" xml:space="preserve"><value>Slayt gösterisi</value></data>
+  <data name="HtmlStartSlideshow" xml:space="preserve"><value>Slayt gösterisini başlat</value></data>
+  <data name="HtmlStepCard" xml:space="preserve"><value>{0}. Adım</value></data>
+  <data name="HtmlStepCounter" xml:space="preserve"><value>Adım {0} / {1}</value></data>
+  <data name="HtmlStepImageAlt" xml:space="preserve"><value>Adım {0} ekran görüntüsü</value></data>
+  <data name="HtmlStepList" xml:space="preserve"><value>Adım listesi</value></data>
+  <data name="HtmlStepScreenshot" xml:space="preserve"><value>Adım ekran görüntüsü</value></data>
+  <data name="HtmlSteps" xml:space="preserve"><value>Adımlar ({0})</value></data>
+  <data name="HtmlZoomIn" xml:space="preserve"><value>Yakınlaştır</value></data>
+  <data name="HtmlZoomOut" xml:space="preserve"><value>Uzaklaştır</value></data>
+  <data name="ImageFiles" xml:space="preserve"><value>Görsel dosyaları</value></data>
+  <data name="ImportScreenshotFailed" xml:space="preserve"><value>Ekran görüntüsü içe aktarılamadı.&#10;{0}</value></data>
+  <data name="ImportScreenshot" xml:space="preserve"><value>Yeni ekran görüntüsü içe aktar</value></data>
+  <data name="InsertManualStep" xml:space="preserve"><value>Alta elle adım ekle</value></data>
+  <data name="IslandPausedStop" xml:space="preserve"><value>Duraklatıldı · Durdur</value></data>
+  <data name="IslandStopRecording" xml:space="preserve"><value>Kaydı Durdur</value></data>
+  <data name="LetterMarker" xml:space="preserve"><value>Harfli işaret koy</value></data>
+  <data name="ManualStep" xml:space="preserve"><value>Elle eklenen adım</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>Aşağı taşı</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>Yukarı taşı</value></data>
+  <data name="NewStep" xml:space="preserve"><value>Yeni adım</value></data>
+  <data name="NoOriginalScreenshot" xml:space="preserve"><value>Bu adımın özgün ekran görüntüsü yok.</value></data>
+  <data name="NoSavedGuidesHint" xml:space="preserve"><value>Aldığınız kayıtlar burada görünür.</value></data>
+  <data name="NoSavedGuides" xml:space="preserve"><value>Henüz kayıtlı rehber yok</value></data>
+  <data name="NoScreenshotToCrop" xml:space="preserve"><value>Bu adımda kırpılacak ekran görüntüsü yok.</value></data>
+  <data name="NoStepsYet" xml:space="preserve"><value>Henüz adım yok</value></data>
+  <data name="NoWarnings" xml:space="preserve"><value>Uyarı yok.</value></data>
+  <data name="No" xml:space="preserve"><value>Hayır</value></data>
+  <data name="NumberMarker" xml:space="preserve"><value>Numaralı işaret koy</value></data>
+  <data name="Ok" xml:space="preserve"><value>Tamam</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Klasörü aç</value></data>
+  <data name="OpenSessionsFolder" xml:space="preserve"><value>Kayıt klasörünü aç</value></data>
+  <data name="PasteScreenshotFailed" xml:space="preserve"><value>Ekran görüntüsü yapıştırılamadı.&#10;{0}</value></data>
+  <data name="PasteScreenshot" xml:space="preserve"><value>Yeni ekran görüntüsü yapıştır</value></data>
+  <data name="PauseRecording" xml:space="preserve"><value>Kaydı duraklat</value></data>
+  <data name="Paused" xml:space="preserve"><value>Duraklatıldı</value></data>
+  <data name="Pixelate" xml:space="preserve"><value>Buzla</value></data>
+  <data name="PixelateHint" xml:space="preserve"><value>Seçilen alanı pikselleştirerek gizle</value></data>
+  <data name="RecordMoreHint" xml:space="preserve"><value>Kayda başlamak için “Daha fazla adım kaydet” düğmesine tıklayın.</value></data>
+  <data name="RecordMore" xml:space="preserve"><value>Daha fazla adım kaydet</value></data>
+  <data name="RecordingExportFailed" xml:space="preserve"><value>Kayıt dışa aktarılamadı.&#10;{0}</value></data>
+  <data name="RecordingStartFailed" xml:space="preserve"><value>Kayıt başlatılamadı.&#10;{0}</value></data>
+  <data name="RecordingWindow" xml:space="preserve"><value>OpenSteps kaydı</value></data>
+  <data name="Recording" xml:space="preserve"><value>Kayıt sürüyor</value></data>
+  <data name="RectangleShort" xml:space="preserve"><value>Dikdörtgen</value></data>
+  <data name="Redacted" xml:space="preserve"><value>Gizlendi</value></data>
+  <data name="ResetSelection" xml:space="preserve"><value>Seçimi Sıfırla</value></data>
+  <data name="ResumeRecording" xml:space="preserve"><value>Kaydı sürdür</value></data>
+  <data name="SavedGuideOpenFailed" xml:space="preserve"><value>Bu rehber açılamadı. Kayıt silinmiş veya session.json dosyası bozulmuş olabilir.</value></data>
+  <data name="SavedGuidesHint" xml:space="preserve"><value>Önceki bir kaydı açın veya diskteki kayıt klasörüne göz atın.</value></data>
+  <data name="SavedGuidesOpenFailed" xml:space="preserve"><value>Kayıtlı rehberler açılamadı.&#10;{0}</value></data>
+  <data name="SavedGuides" xml:space="preserve"><value>Kayıtlı rehberler</value></data>
+  <data name="SavedSession" xml:space="preserve"><value>Rehber kaydedildi.&#10;{0}</value></data>
+  <data name="Save" xml:space="preserve"><value>Kaydet</value></data>
+  <data name="ScreenshotPreviewTitle" xml:space="preserve"><value>{0}. Adımın Ekran Görüntüsü</value></data>
+  <data name="SelectCropArea" xml:space="preserve"><value>Önce kırpılacak alanı seçin.</value></data>
+  <data name="SettingsSaveFailed" xml:space="preserve"><value>Ayarlar kaydedilemedi.&#10;{0}</value></data>
+  <data name="Settings" xml:space="preserve"><value>Ayarlar</value></data>
+  <data name="ShowInExplorer" xml:space="preserve"><value>Dosya Gezgini’nde göster</value></data>
+  <data name="ShowRecorder" xml:space="preserve"><value>Kayıt çubuğunu göster</value></data>
+  <data name="StartRecording" xml:space="preserve"><value>Kaydı başlat</value></data>
+  <data name="StepCountMany" xml:space="preserve"><value>{0} adım</value></data>
+  <data name="StepCountOne" xml:space="preserve"><value>{0} adım</value></data>
+  <data name="StepNumber" xml:space="preserve"><value>Adım {0}</value></data>
+  <data name="StopAndSaveHtml" xml:space="preserve"><value>Kaydı durdur ve HTML olarak kaydet</value></data>
+  <data name="StopRecording" xml:space="preserve"><value>Kaydı durdur</value></data>
+  <data name="SystemLanguage" xml:space="preserve"><value>Sistem dili</value></data>
+  <data name="TitleButton" xml:space="preserve"><value>{1} düğmesine {0}</value></data>
+  <data name="TitleField" xml:space="preserve"><value>{1} alanına {0}</value></data>
+  <data name="TitleHiddenText" xml:space="preserve"><value>Gizli metin girin</value></data>
+  <data name="TitleItem" xml:space="preserve"><value>{1} öğesine {0}</value></data>
+  <data name="TitleMenu" xml:space="preserve"><value>{1} menüsüne {0}</value></data>
+  <data name="TitleOpenMenu" xml:space="preserve"><value>{0} menüsünü açın</value></data>
+  <data name="TitlePointerAt" xml:space="preserve"><value>Ekranda ({1}, {2}) konumuna {0}</value></data>
+  <data name="TitlePointerNamed" xml:space="preserve"><value>“{1}” içinde {0}</value></data>
+  <data name="TitlePress" xml:space="preserve"><value>{0} tuşuna basın</value></data>
+  <data name="TitleTextField" xml:space="preserve"><value>{0} alanına metin yazın</value></data>
+  <data name="TitleTextNamed" xml:space="preserve"><value>“{0}” içinde metin girin</value></data>
+  <data name="TitleText" xml:space="preserve"><value>Metin girin</value></data>
+  <data name="Tool" xml:space="preserve"><value>Araç</value></data>
+  <data name="Turkish" xml:space="preserve"><value>Türkçe</value></data>
+  <data name="Undo" xml:space="preserve"><value>Geri al</value></data>
+  <data name="VerbClick" xml:space="preserve"><value>tıklayın</value></data>
+  <data name="VerbDoubleClick" xml:space="preserve"><value>çift tıklayın</value></data>
+  <data name="VerbRightClick" xml:space="preserve"><value>sağ tıklayın</value></data>
+  <data name="ViewScreenshot" xml:space="preserve"><value>Ekran görüntüsünü görüntüle</value></data>
+  <data name="Warnings" xml:space="preserve"><value>UYARILAR</value></data>
+  <data name="Yes" xml:space="preserve"><value>Evet</value></data>
+  <data name="StepTitle" xml:space="preserve"><value>Adım başlığı</value></data>
+  <data name="StepDescription" xml:space="preserve"><value>Adım açıklaması</value></data>
+  <data name="CapturingMode" xml:space="preserve"><value>Yakalanan alan: {0}</value></data>
+  <data name="CapturedSummary" xml:space="preserve"><value>{0} kaydedildi · Yerel kayıt klasörü: {1}</value></data>
+</root>

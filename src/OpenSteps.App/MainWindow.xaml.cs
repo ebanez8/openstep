@@ -8,13 +8,12 @@ using System.Windows.Interop;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using OpenSteps.Capture;
+using OpenSteps.Core.Localization;
 using OpenSteps.Core.Models;
 using OpenSteps.Core.Services;
 using WinForms = System.Windows.Forms;
 
 namespace OpenSteps.App;
-
-public sealed record ScreenshotModeOption(string DisplayName, ScreenshotMode Mode);
 
 public partial class MainWindow : Window, INotifyPropertyChanged
 {
@@ -28,12 +27,16 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     private readonly UiAutomationService _uiAutomationService = new();
     private readonly DpiAwarenessService _dpiAwarenessService = new();
     private readonly ScreenshotRedactionService _redactionService = new();
-    private readonly StepTitleGenerator _titleGenerator = new();
-    private readonly MarkdownExporter _markdownExporter = new();
+    private readonly StepTitleGenerator _titleGenerator = new(() => Text);
+    private readonly SingleHtmlExporter _singleHtmlExporter = new();
     private readonly SessionStore _sessionStore = new();
-    private readonly SettingsService _settingsService = new();
+    private readonly ISettingsService _settingsService;
+    private readonly SemaphoreSlim _settingsLock = new(1, 1);
     private readonly SemaphoreSlim _captureLock = new(1, 1);
     private readonly SemaphoreSlim _saveLock = new(1, 1);
+    private readonly SemaphoreSlim _screenshotLock = new(1, 1);
+    private readonly RecordingWorkTracker _recordingWork = new();
+    private RecordingIslandWindow? _recordingIsland;
     private readonly DispatcherTimer _typingTimer;
     private readonly DispatcherTimer _recordingStatusTimer;
 
@@ -45,29 +48,35 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     private SessionEditorWindow? _editorWindow;
     private SessionPickerWindow? _sessionPickerWindow;
     private WinForms.NotifyIcon? _trayIcon;
+    private WinForms.ToolStripMenuItem? _trayStopItem;
     private WinForms.ToolStripMenuItem? _trayPauseItem;
+    private WinForms.ToolStripMenuItem? _trayShowItem;
     private int _pendingTypingKeyCount;
     private bool _isRecording;
     private bool _isPaused;
+    private bool _hasSavedStoppedSession;
     private DateTimeOffset _recordingStartedAt;
-    private AppSettings _settings = new();
-    private ScreenshotMode _screenshotMode = ScreenshotMode.FullDesktop;
-    private bool _loadingSettings;
+    private readonly AppSettings _settings;
+    private ScreenshotMode _screenshotMode;
+    private DateTimeOffset? _newSessionCreatedAt;
 
-    public MainWindow()
+    internal MainWindow(ISettingsService settingsService, AppSettings settings)
     {
+        _settingsService = settingsService;
+        _settings = settings;
+        _screenshotMode = settings.ScreenshotMode;
         _screenshotService = new ScreenshotService(_monitorService);
         InitializeComponent();
         DataContext = this;
-        Loaded += async (_, _) =>
-        {
-            PositionControllerBottomCenter();
-            await LoadSettingsAsync();
-        };
+        Loaded += (_, _) => PositionControllerBottomCenter();
         _typingTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(850) };
-        _typingTimer.Tick += async (_, _) => await FinalizePendingTypingAsync();
+        _typingTimer.Tick += async (_, _) => await _recordingWork.TrackAsync(FinalizePendingTypingAsync);
         _recordingStatusTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
-        _recordingStatusTimer.Tick += (_, _) => RefreshRecordingStatus();
+        _recordingStatusTimer.Tick += (_, _) =>
+        {
+            RefreshRecordingStatus();
+            _recordingIsland?.EnsureTopmost();
+        };
         ResetSession();
         Closing += MainWindow_Closing;
         RefreshRecordingStatus();
@@ -77,10 +86,11 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     public ObservableCollection<RecordedStep> Steps { get; } = [];
 
-    public ScreenshotModeOption[] ScreenshotModeOptions { get; } =
+    public ScreenshotMode[] ScreenshotModeOptions { get; } =
     [
-        new("Full Desktop", ScreenshotMode.FullDesktop),
-        new("Active Window", ScreenshotMode.ActiveWindow)
+        ScreenshotMode.ActiveMonitor,
+        ScreenshotMode.FullDesktop,
+        ScreenshotMode.ActiveWindow
     ];
 
     public ScreenshotMode ScreenshotMode
@@ -99,43 +109,81 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ScreenshotModeDisplayText)));
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CaptureModeLabel)));
             RefreshRecordingStatus();
-            if (!_loadingSettings)
-            {
-                _ = SaveSettingsAsync();
-            }
+            _ = SaveScreenshotModeAsync();
         }
     }
 
-    public string ScreenshotModeDisplayText => ScreenshotModeLabels.GetDisplayText(ScreenshotMode);
+    public string ScreenshotModeDisplayText => ScreenshotModeLabels.GetDisplayText(ScreenshotMode, Text);
 
-    public string CaptureModeLabel => $"Capturing: {ScreenshotModeDisplayText}";
+    public string CaptureModeLabel => Text.Format("CapturingMode", ScreenshotModeDisplayText);
 
     internal string SessionsRootDirectory => _sessionStore.RootDirectory;
 
-    private async Task LoadSettingsAsync()
-    {
-        _loadingSettings = true;
-        try
-        {
-            _settings = await _settingsService.LoadAsync();
-            ScreenshotMode = _settings.ScreenshotMode;
-        }
-        finally
-        {
-            _loadingSettings = false;
-        }
-    }
+    private static LocalizedText Text => AppText.Current.Text;
 
-    private async Task SaveSettingsAsync()
+    private Window MessageOwner => System.Windows.Application.Current.Windows.OfType<Window>().FirstOrDefault(window => window.IsActive) ?? this;
+
+    private async Task SaveScreenshotModeAsync()
     {
         try
         {
-            await _settingsService.SaveAsync(_settings);
+            await SaveSettingsAsync();
         }
-        catch
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             // Settings persistence should not block recording.
         }
+    }
+
+    private async Task SaveSettingsAsync(AppLanguage? language = null)
+    {
+        await _settingsLock.WaitAsync();
+        try
+        {
+            var settings = new AppSettings
+            {
+                ScreenshotMode = ScreenshotMode,
+                Language = language ?? _settings.Language
+            };
+            await _settingsService.SaveAsync(settings);
+            _settings.Language = settings.Language;
+        }
+        finally
+        {
+            _settingsLock.Release();
+        }
+    }
+
+    private void Settings_Click(object sender, RoutedEventArgs e)
+    {
+        ShowSettings(this);
+    }
+
+    internal void ShowSettings(Window owner)
+    {
+        new SettingsWindow(_settings.Language, ChangeLanguageAsync) { Owner = owner, Topmost = owner.Topmost }.ShowDialog();
+    }
+
+    private async Task ChangeLanguageAsync(AppLanguage language)
+    {
+        if (_settings.Language == language)
+        {
+            return;
+        }
+
+        await SaveSettingsAsync(language);
+        AppText.Current.Apply(language);
+
+        if (Steps.Count == 0 && _newSessionCreatedAt is { } createdAt)
+        {
+            _session.Title = Text.Format("GuideDefaultTitle", createdAt);
+            SetEditorTitle(_session.Title);
+        }
+
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ScreenshotModeDisplayText)));
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CaptureModeLabel)));
+        RefreshTrayMenu();
+        RefreshRecordingStatus();
     }
 
     private async void StartRecording_Click(object sender, RoutedEventArgs e)
@@ -182,10 +230,23 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         ShowSessionEditor();
     }
 
-    private async Task StartRecordingAsync()
+    private async Task StartRecordingAsync(bool continueCurrentSession = false)
     {
-        await LoadSettingsAsync();
-        EnsureSession();
+        if (_isRecording || _recordingWork.IsStopping)
+        {
+            return;
+        }
+
+        if (continueCurrentSession || !_hasSavedStoppedSession)
+        {
+            EnsureSession();
+        }
+        else
+        {
+            ResetSession();
+        }
+        _hasSavedStoppedSession = false;
+
         StopHooks();
         _isRecording = true;
         _isPaused = false;
@@ -206,15 +267,21 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
             ShowRecordingTray();
             Hide();
+            _recordingIsland = new RecordingIslandWindow(StopRecordingAsync);
+            _recordingIsland.UpdateStatus(Steps.Count, _isPaused);
+            _recordingIsland.Show();
         }
         catch (Exception ex)
         {
             _isRecording = false;
             _isPaused = false;
+            StopHooks();
+            _recordingStatusTimer.Stop();
+            CloseRecordingIsland();
             RefreshRecordingStatus();
             HideRecordingTray();
             Show();
-            WinForms.MessageBox.Show($"Recording could not start:\n{ex.Message}", "OpenSteps", WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Error);
+            LocalizedDialog.Show(MessageOwner, Text.Format("RecordingStartFailed", ex.Message));
             return;
         }
 
@@ -223,7 +290,8 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     private bool ShouldIgnoreClick(int x, int y)
     {
-        return false;
+        var hit = NativeMethodsForApp.WindowFromPoint(new NativeMethodsForApp.NativePoint { X = x, Y = y });
+        return NativeMethodsForApp.IsCurrentProcessWindow(hit);
     }
 
     private void MouseHook_ClickCaptured(object? sender, ClickCapturedEventArgs e)
@@ -233,7 +301,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             return;
         }
 
-        Dispatcher.BeginInvoke(async () => await HandleCapturedClickAsync(e.X, e.Y, e.ActionType, e.MouseButton, e.ClickCount, e.DoubleClickDetectionReason));
+        Dispatcher.BeginInvoke(async () => await _recordingWork.TrackAsync(() => HandleCapturedClickAsync(e.X, e.Y, e.ActionType, e.MouseButton, e.ClickCount, e.DoubleClickDetectionReason)));
     }
 
     private void KeyboardHook_KeyboardInputCaptured(object? sender, KeyboardInputEventArgs e)
@@ -243,7 +311,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             return;
         }
 
-        Dispatcher.BeginInvoke(async () => await HandleKeyboardInputAsync(e));
+        Dispatcher.BeginInvoke(async () => await _recordingWork.TrackAsync(() => HandleKeyboardInputAsync(e)));
     }
 
     private async Task HandleCapturedClickAsync(
@@ -254,6 +322,11 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         int clickCount,
         string? doubleClickDetectionReason)
     {
+        if ((!_isRecording && !_recordingWork.IsStopping) || _isPaused)
+        {
+            return;
+        }
+
         var openStepsHandles = GetOpenStepsWindowHandles();
         var immediateTarget = _clickTargetClassifier.ClassifyPoint(x, y, openStepsHandles);
 
@@ -263,7 +336,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
 
         await Task.Delay(ActivationSettleDelayMs);
-        if (!_isRecording || _isPaused)
+        if (_isPaused)
         {
             return;
         }
@@ -327,7 +400,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
             try
             {
-                var element = _uiAutomationService.GetElementAt(x, y);
+                var element = await Task.Run(() => _uiAutomationService.GetElementAt(x, y));
                 step.UiAutomationSucceeded = element.Quality != UiAutomationQuality.UiAutomationFailed;
                 step.UiAutomationQuality = element.Quality;
                 step.UsefulElementFound = element.UsefulElementFound;
@@ -359,7 +432,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
             try
             {
-                var screenshot = await _screenshotService.CaptureAsync(GetSessionImagesDirectory(), step.Index, x, y, ScreenshotMode, resolution?.TargetHwnd ?? IntPtr.Zero);
+                var screenshot = await CaptureWithoutIslandAsync(() => _screenshotService.CaptureAsync(GetSessionImagesDirectory(), step.Index, x, y, ScreenshotMode, resolution?.TargetHwnd ?? IntPtr.Zero));
                 ApplyScreenshotResult(step, screenshot);
                 step.ScreenshotCaptured = true;
             }
@@ -369,10 +442,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
                 step.CaptureError = AppendError(step.CaptureError, $"Screenshot failed: {ex.Message}");
             }
 
-            Steps.Add(step);
-            RenumberSteps();
-            RefreshRecordingStatus();
-            UpdateSessionSummary();
+            AppendRecordedStep(step);
         }
         finally
         {
@@ -382,7 +452,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     private async Task HandleKeyboardInputAsync(KeyboardInputEventArgs input)
     {
-        if (!_isRecording || _isPaused || ShouldIgnoreKeyboard())
+        if ((!_isRecording && !_recordingWork.IsStopping) || _isPaused || ShouldIgnoreKeyboard())
         {
             return;
         }
@@ -396,10 +466,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         await FinalizePendingTypingAsync();
         var actionType = input.Kind == KeyboardInputKind.Shortcut ? StepActionType.Shortcut : StepActionType.SpecialKey;
         var step = CreateKeyboardActionStep(actionType, input.KeyName, input.ShortcutName);
-        Steps.Add(step);
-        RenumberSteps();
-        RefreshRecordingStatus();
-        UpdateSessionSummary();
+        AppendRecordedStep(step);
         await RefreshKeyboardActionScreenshotAsync(step);
     }
 
@@ -438,9 +505,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
 
         var step = CreateKeyboardActionStep(StepActionType.TextEntry, null, null);
-        Steps.Add(step);
-        RenumberSteps();
-        RefreshRecordingStatus();
+        AppendRecordedStep(step);
         return step;
     }
 
@@ -556,7 +621,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
         try
         {
-            var screenshot = await _screenshotService.CaptureAsync(GetSessionImagesDirectory(), $"step-{step.Index:000}-{suffix}.png", captureX, captureY, ScreenshotMode, drawHighlight);
+            var screenshot = await CaptureWithoutIslandAsync(() => _screenshotService.CaptureAsync(GetSessionImagesDirectory(), $"step-{step.Index:000}-{suffix}.png", captureX, captureY, ScreenshotMode, drawHighlight));
             ApplyScreenshotResult(step, screenshot);
             step.ScreenshotCaptured = true;
         }
@@ -582,37 +647,69 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     private async Task StopRecordingAsync()
     {
-        _isRecording = false;
-        _isPaused = false;
-        await FinalizePendingTypingAsync();
-        _recordingStatusTimer.Stop();
-        StopHooks();
-        HideRecordingTray();
-        await RemoveTrailingStopNoiseStepAsync();
-
-        ShowSessionEditor();
-        await SaveSessionAsync(showMessage: false);
-    }
-
-    internal async Task ExportMarkdownFromEditorAsync()
-    {
-        var options = new ExportOptionsWindow
-        {
-            Owner = _editorWindow
-        };
-
-        if (options.ShowDialog() != true)
+        if (!_isRecording || !_recordingWork.TryBeginStop())
         {
             return;
         }
 
-        using var dialog = new WinForms.FolderBrowserDialog
+        var wasCapturingExistingStep = _screenshotCaptureTargetStep is not null;
+        // Stop flushes the hook's pending single click before accepting no more input.
+        StopHooks();
+        _isRecording = false;
+        _isPaused = false;
+        _typingTimer.Stop();
+        _recordingStatusTimer.Stop();
+        HideRecordingTray();
+        _recordingIsland?.Hide();
+        try
         {
-            Description = "Choose where to create the exported guide folder",
-            UseDescriptionForTitle = true
-        };
+            // Let already accepted hook callbacks register their asynchronous work.
+            await Dispatcher.InvokeAsync(() => { }, DispatcherPriority.Background);
+            await _recordingWork.DrainAsync();
+            await FinalizePendingTypingAsync();
+            await RemoveTrailingStopNoiseStepAsync();
+            await SaveSessionAsync(showMessage: false);
+            _hasSavedStoppedSession = true;
+            CloseRecordingIsland();
+            RefreshRecordingStatus();
+            if (wasCapturingExistingStep)
+            {
+                _screenshotCaptureTargetStep = null;
+                ShowSessionEditor();
+                return;
+            }
 
-        if (dialog.ShowDialog() != WinForms.DialogResult.OK)
+            Show();
+            Activate();
+            await ExportGuideAsync(this);
+        }
+        catch (Exception ex)
+        {
+            Show();
+            LocalizedDialog.Show(MessageOwner, Text.Format("RecordingExportFailed", ex.Message));
+        }
+        finally
+        {
+            CloseRecordingIsland();
+            RefreshRecordingStatus();
+            _recordingWork.CompleteStop();
+        }
+    }
+
+    internal Task ExportGuideFromEditorAsync() => ExportGuideAsync(_editorWindow ?? (Window)this);
+
+    private async Task ExportGuideAsync(Window owner)
+    {
+        var dialog = new Microsoft.Win32.SaveFileDialog
+        {
+            Title = Text.Get("ExportGuide"),
+            Filter = $"{Text.Get("HtmlFile")} (*.html)|*.html",
+            DefaultExt = ".html",
+            AddExtension = true,
+            OverwritePrompt = true,
+            FileName = new MarkdownExporter().ToSafeFolderName(GetCurrentSessionTitle()) + ".html"
+        };
+        if (dialog.ShowDialog(owner) != true)
         {
             return;
         }
@@ -622,15 +719,42 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             SyncSessionOrder();
             _session.Title = GetCurrentSessionTitle();
             await SaveSessionAsync(showMessage: false);
-            var result = await _markdownExporter.ExportAsync(_session, dialog.SelectedPath, options.SelectedFormats);
-            new ExportResultWindow(result)
-            {
-                Owner = _editorWindow
-            }.ShowDialog();
+            var result = await _singleHtmlExporter.ExportAsync(_session, dialog.FileName, Text, CancellationToken.None);
+            new ExportResultWindow(result) { Owner = owner }.ShowDialog();
         }
         catch (Exception ex)
         {
-            WinForms.MessageBox.Show($"Export failed:\n{ex.Message}", "OpenSteps", WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Error);
+            LocalizedDialog.Show(MessageOwner, Text.Format("ExportFailed", ex.Message));
+        }
+    }
+
+    private void CloseRecordingIsland()
+    {
+        _recordingIsland?.Close();
+        _recordingIsland = null;
+    }
+
+    private async Task<ScreenshotCaptureResult> CaptureWithoutIslandAsync(Func<Task<ScreenshotCaptureResult>> capture)
+    {
+        await _screenshotLock.WaitAsync();
+        var island = _recordingIsland;
+        var restore = island is { IsVisible: true, IsExcludedFromCapture: false };
+        try
+        {
+            if (restore)
+            {
+                island!.Hide();
+                await Dispatcher.InvokeAsync(() => { }, DispatcherPriority.Render);
+            }
+            return await capture();
+        }
+        finally
+        {
+            if (restore && _isRecording && ReferenceEquals(island, _recordingIsland))
+            {
+                island!.Show();
+            }
+            _screenshotLock.Release();
         }
     }
 
@@ -660,7 +784,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            WinForms.MessageBox.Show($"Could not open saved sessions:\n{ex.Message}", "OpenSteps", WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Error);
+            LocalizedDialog.Show(MessageOwner, Text.Format("SavedGuidesOpenFailed", ex.Message));
         }
     }
 
@@ -674,7 +798,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         var session = await _sessionStore.LoadSessionAsync(sessionId);
         if (session is null)
         {
-            WinForms.MessageBox.Show("That saved session could not be opened. It may have been deleted or its session.json may be damaged.", "OpenSteps", WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Warning);
+            LocalizedDialog.Show(MessageOwner, Text.Get("SavedGuideOpenFailed"));
             return;
         }
 
@@ -714,7 +838,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     internal async Task AddManualStepFromEditorAsync()
     {
-        StepEditorOperations.AddManualStepAtEnd(Steps);
+        StepEditorOperations.AddManualStepAtEnd(Steps, Text);
         SyncSessionOrder();
         await SaveSessionAsync(showMessage: false);
     }
@@ -726,7 +850,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             return;
         }
 
-        StepEditorOperations.InsertManualStepBelow(Steps, step);
+        StepEditorOperations.InsertManualStepBelow(Steps, step, Text);
         SyncSessionOrder();
         await SaveSessionAsync(showMessage: false);
     }
@@ -742,7 +866,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         _editorWindow?.Hide();
         Show();
         Activate();
-        await StartRecordingAsync();
+        await StartRecordingAsync(continueCurrentSession: true);
     }
 
     internal async Task ImportScreenshotForStepFromEditorAsync(object sender)
@@ -754,8 +878,8 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
         var dialog = new Microsoft.Win32.OpenFileDialog
         {
-            Title = "Choose replacement screenshot",
-            Filter = "Image files (*.png;*.jpg;*.jpeg;*.bmp)|*.png;*.jpg;*.jpeg;*.bmp|All files (*.*)|*.*"
+            Title = Text.Get("ChooseScreenshot"),
+            Filter = $"{Text.Get("ImageFiles")} (*.png;*.jpg;*.jpeg;*.bmp)|*.png;*.jpg;*.jpeg;*.bmp|{Text.Get("AllFiles")} (*.*)|*.*"
         };
 
         if (dialog.ShowDialog(_editorWindow) != true)
@@ -770,7 +894,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            WinForms.MessageBox.Show($"Screenshot could not be imported:\n{ex.Message}", "OpenSteps", WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Error);
+            LocalizedDialog.Show(MessageOwner, Text.Format("ImportScreenshotFailed", ex.Message));
         }
     }
 
@@ -785,14 +909,14 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         {
             if (!System.Windows.Clipboard.ContainsImage())
             {
-                WinForms.MessageBox.Show("Clipboard does not contain an image.", "OpenSteps", WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Information);
+                LocalizedDialog.Show(MessageOwner, Text.Get("ClipboardEmpty"));
                 return;
             }
 
             var image = System.Windows.Clipboard.GetImage();
             if (image is null)
             {
-                WinForms.MessageBox.Show("Clipboard does not contain an image.", "OpenSteps", WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Information);
+                LocalizedDialog.Show(MessageOwner, Text.Get("ClipboardEmpty"));
                 return;
             }
 
@@ -801,7 +925,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            WinForms.MessageBox.Show($"Screenshot could not be pasted:\n{ex.Message}", "OpenSteps", WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Error);
+            LocalizedDialog.Show(MessageOwner, Text.Format("PasteScreenshotFailed", ex.Message));
         }
     }
 
@@ -867,7 +991,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
         var preview = new Window
         {
-            Title = $"Step {step.Index} Screenshot",
+            Title = Text.Format("ScreenshotPreviewTitle", step.Index),
             Owner = _editorWindow,
             Width = Math.Min(1200, SystemParameters.WorkArea.Width * 0.9),
             Height = Math.Min(800, SystemParameters.WorkArea.Height * 0.9),
@@ -894,7 +1018,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             || string.IsNullOrWhiteSpace(step.ScreenshotPath)
             || !File.Exists(step.ScreenshotPath))
         {
-            WinForms.MessageBox.Show("No original screenshot is available for this step.", "OpenSteps", WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Information);
+            LocalizedDialog.Show(MessageOwner, Text.Get("NoOriginalScreenshot"));
             return;
         }
 
@@ -940,7 +1064,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            WinForms.MessageBox.Show($"Screenshot could not be edited:\n{ex.Message}", "OpenSteps", WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Error);
+            LocalizedDialog.Show(MessageOwner, Text.Format("EditScreenshotFailed", ex.Message));
         }
     }
 
@@ -973,7 +1097,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         if (string.IsNullOrWhiteSpace(step.EffectiveScreenshotPath)
             || !File.Exists(step.EffectiveScreenshotPath))
         {
-            WinForms.MessageBox.Show("No screenshot is available to crop for this step.", "OpenSteps", WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Information);
+            LocalizedDialog.Show(MessageOwner, Text.Get("NoScreenshotToCrop"));
             return;
         }
 
@@ -994,7 +1118,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             var cropRect = cropWindow.CropRect;
             if (cropRect.Width <= 0 || cropRect.Height <= 0)
             {
-                WinForms.MessageBox.Show("The selected crop area was empty.", "OpenSteps", WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Information);
+                LocalizedDialog.Show(MessageOwner, Text.Get("EmptyCrop"));
                 return;
             }
 
@@ -1021,7 +1145,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            WinForms.MessageBox.Show($"Screenshot could not be cropped:\n{ex.Message}", "OpenSteps", WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Error);
+            LocalizedDialog.Show(MessageOwner, Text.Format("CropFailed", ex.Message));
         }
     }
 
@@ -1035,6 +1159,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             _recordingStatusTimer.Stop();
             StopHooks();
             HideRecordingTray();
+            CloseRecordingIsland();
 
             step.ClickX = x;
             step.ClickY = y;
@@ -1052,7 +1177,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
             try
             {
-                var element = _uiAutomationService.GetElementAt(x, y);
+                var element = await Task.Run(() => _uiAutomationService.GetElementAt(x, y));
                 step.UiAutomationSucceeded = element.Quality != UiAutomationQuality.UiAutomationFailed;
                 step.UiAutomationQuality = element.Quality;
                 step.UsefulElementFound = element.UsefulElementFound;
@@ -1078,14 +1203,16 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             }
 
             var title = _titleGenerator.GenerateWithReason(step);
+            var replaceTitle = string.IsNullOrWhiteSpace(step.UserTitle) ||
+                (step.ActionType == StepActionType.Manual && IsDefaultManualTitle(step.UserTitle));
             step.GeneratedTitle = title.Title;
             step.GeneratedTitleReason = title.Reason;
-            if (string.IsNullOrWhiteSpace(step.UserTitle) || step.UserTitle == "New step" || step.UserTitle == "Manual step")
+            if (replaceTitle)
             {
                 step.UserTitle = title.Title;
             }
 
-            var screenshot = await _screenshotService.CaptureAsync(GetSessionImagesDirectory(), $"step-{step.Index:000}-manual.png", x, y, ScreenshotMode, resolution.TargetHwnd);
+            var screenshot = await CaptureWithoutIslandAsync(() => _screenshotService.CaptureAsync(GetSessionImagesDirectory(), $"step-{step.Index:000}-manual.png", x, y, ScreenshotMode, resolution.TargetHwnd));
             ApplyScreenshotResult(step, screenshot);
             step.ScreenshotCaptured = true;
             SyncSessionOrder();
@@ -1104,8 +1231,15 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
     }
 
+    private static bool IsDefaultManualTitle(string? title)
+    {
+        return title == LocalizedText.English.Get("NewStep") || title == LocalizedText.English.Get("ManualStep") ||
+            title == LocalizedText.Turkish.Get("NewStep") || title == LocalizedText.Turkish.Get("ManualStep");
+    }
+
     internal void SetSessionTitleFromEditor(string title)
     {
+        _newSessionCreatedAt = null;
         _session.Title = title;
     }
 
@@ -1124,11 +1258,15 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         _editorWindow?.Hide();
         Show();
         Activate();
-        await StartRecordingAsync();
+        await StartRecordingAsync(continueCurrentSession: true);
     }
 
     private async void MainWindow_Closing(object? sender, CancelEventArgs e)
     {
+        _isRecording = false;
+        _recordingStatusTimer.Stop();
+        _typingTimer.Stop();
+        CloseRecordingIsland();
         StopHooks();
         if (_trayIcon is not null)
         {
@@ -1165,12 +1303,15 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     private void ResetSession()
     {
+        _hasSavedStoppedSession = false;
         var sessionId = Guid.NewGuid();
+        var createdAt = DateTimeOffset.Now;
+        _newSessionCreatedAt = createdAt;
         var sessionDirectory = Path.Combine(_sessionStore.RootDirectory, sessionId.ToString("N"));
         _session = new RecordingSession
         {
             Id = sessionId,
-            Title = $"OpenSteps Guide {DateTimeOffset.Now:yyyy-MM-dd HH.mm}",
+            Title = Text.Format("GuideDefaultTitle", createdAt),
             SessionDirectory = sessionDirectory,
             OutputDirectory = sessionDirectory
         };
@@ -1187,6 +1328,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         _isRecording = false;
         _isPaused = false;
         _session = session;
+        _newSessionCreatedAt = null;
         Steps.Clear();
         foreach (var step in _session.Steps.OrderBy(step => step.Index))
         {
@@ -1247,18 +1389,24 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     private void RefreshStepViews()
     {
-        _editorWindow?.RefreshSteps();
+        if (_editorWindow is { IsVisible: true })
+        {
+            _editorWindow.RefreshSteps();
+        }
+    }
+
+    private void AppendRecordedStep(RecordedStep step)
+    {
+        step.Index = Steps.Count + 1;
+        Steps.Add(step);
+        _session.Steps.Add(step);
+        RefreshRecordingStatus();
+        UpdateSessionSummary();
     }
 
     private void RenumberSteps()
     {
-        for (var i = 0; i < Steps.Count; i++)
-        {
-            Steps[i].Index = i + 1;
-        }
-
         SyncSessionOrder();
-        RefreshStepViews();
         RefreshRecordingStatus();
     }
 
@@ -1318,12 +1466,12 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     private void UpdateSessionSummary()
     {
-        _editorWindow?.SetSummary($"{Steps.Count} captured step{(Steps.Count == 1 ? string.Empty : "s")} - Local session folder: {_session.OutputDirectory}");
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Steps)));
+        _editorWindow?.SetSummary(Text.Format("CapturedSummary", Text.StepCount(Steps.Count), _session.OutputDirectory));
     }
 
     private void RefreshRecordingStatus()
     {
+        _recordingIsland?.UpdateStatus(Steps.Count, _isPaused);
         if (StartRecordingButton is null)
         {
             return;
@@ -1333,16 +1481,19 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         PauseRecordingButton.Visibility = _isRecording ? Visibility.Visible : Visibility.Collapsed;
         StopRecordingButton.Visibility = _isRecording ? Visibility.Visible : Visibility.Collapsed;
         PauseRecordingButton.Content = _isPaused ? "\uE768" : "\uE769";
-        PauseRecordingButton.ToolTip = _isPaused ? "Resume recording" : "Pause recording";
+        SettingsButton.IsEnabled = !_isRecording;
+        var pauseLabel = Text.Get(_isPaused ? "ResumeRecording" : "PauseRecording");
+        PauseRecordingButton.ToolTip = pauseLabel;
+        System.Windows.Automation.AutomationProperties.SetName(PauseRecordingButton, pauseLabel);
 
         if (_isRecording)
         {
             var elapsed = DateTimeOffset.Now - _recordingStartedAt;
-            var state = _isPaused ? "Paused" : "Recording";
-            var stepLabel = Steps.Count == 1 ? "step" : "steps";
-            RecordingStatusText.Text = $"{state} - {ScreenshotModeDisplayText} - {elapsed:mm\\:ss} - {Steps.Count} {stepLabel}";
+            var state = Text.Get(_isPaused ? "Paused" : "Recording");
+            var stepCount = Text.StepCount(Steps.Count);
+            RecordingStatusText.Text = $"{state} - {ScreenshotModeDisplayText} - {elapsed:mm\\:ss} - {stepCount}";
             RecordingDot.Visibility = _isPaused ? Visibility.Collapsed : Visibility.Visible;
-            UpdateTrayStatus(state, elapsed, stepLabel);
+            UpdateTrayStatus(state, elapsed, stepCount);
         }
         else
         {
@@ -1363,20 +1514,20 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             ShowImageMargin = false
         };
 
-        var stopItem = new WinForms.ToolStripMenuItem("Stop recording");
-        stopItem.Font = new System.Drawing.Font(stopItem.Font, System.Drawing.FontStyle.Bold);
-        stopItem.Click += async (_, _) => await TrayStopRecordingAsync();
-        menu.Items.Add(stopItem);
+        _trayStopItem = new WinForms.ToolStripMenuItem();
+        _trayStopItem.Font = new System.Drawing.Font(_trayStopItem.Font, System.Drawing.FontStyle.Bold);
+        _trayStopItem.Click += async (_, _) => await TrayStopRecordingAsync();
+        menu.Items.Add(_trayStopItem);
 
-        _trayPauseItem = new WinForms.ToolStripMenuItem("Pause recording");
+        _trayPauseItem = new WinForms.ToolStripMenuItem();
         _trayPauseItem.Click += (_, _) => TrayTogglePause();
         menu.Items.Add(_trayPauseItem);
 
         menu.Items.Add(new WinForms.ToolStripSeparator());
 
-        var showItem = new WinForms.ToolStripMenuItem("Show recorder");
-        showItem.Click += (_, _) => TrayShowRecorder();
-        menu.Items.Add(showItem);
+        _trayShowItem = new WinForms.ToolStripMenuItem();
+        _trayShowItem.Click += (_, _) => TrayShowRecorder();
+        menu.Items.Add(_trayShowItem);
 
         _trayIcon = new WinForms.NotifyIcon
         {
@@ -1397,20 +1548,8 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
 
         _trayIcon.Visible = true;
-        _trayIcon.Text = "OpenSteps — Recording";
-        if (_trayPauseItem is not null)
-        {
-            _trayPauseItem.Text = "Pause recording";
-        }
-
-        try
-        {
-            _trayIcon.ShowBalloonTip(2200, "OpenSteps is recording", "Right-click the tray icon, or double-click it, to stop.", WinForms.ToolTipIcon.None);
-        }
-        catch
-        {
-            // Balloon tips are best-effort.
-        }
+        _trayIcon.Text = $"OpenSteps — {Text.Get("Recording")}";
+        RefreshTrayMenu();
     }
 
     private void HideRecordingTray()
@@ -1423,7 +1562,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         _trayIcon.Visible = false;
     }
 
-    private void UpdateTrayStatus(string state, TimeSpan elapsed, string stepLabel)
+    private void UpdateTrayStatus(string state, TimeSpan elapsed, string stepCount)
     {
         if (_trayIcon is null)
         {
@@ -1431,17 +1570,23 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
 
         // NotifyIcon.Text is limited to 63 chars; keep it compact.
-        var text = $"OpenSteps · {state} {elapsed:mm\\:ss} · {Steps.Count} {stepLabel}";
+        var text = $"OpenSteps · {state} {elapsed:mm\\:ss} · {stepCount}";
         if (text.Length > 63)
         {
             text = text.Substring(0, 63);
         }
 
         _trayIcon.Text = text;
+        RefreshTrayMenu();
+    }
 
-        if (_trayPauseItem is not null)
+    private void RefreshTrayMenu()
+    {
+        if (_trayStopItem is not null && _trayPauseItem is not null && _trayShowItem is not null)
         {
-            _trayPauseItem.Text = _isPaused ? "Resume recording" : "Pause recording";
+            _trayStopItem.Text = Text.Get("StopRecording");
+            _trayPauseItem.Text = Text.Get(_isPaused ? "ResumeRecording" : "PauseRecording");
+            _trayShowItem.Text = Text.Get("ShowRecorder");
         }
     }
 
@@ -1473,6 +1618,11 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     {
         Dispatcher.Invoke(() =>
         {
+            if (_isRecording)
+            {
+                _recordingIsland?.Show();
+                return;
+            }
             Show();
             if (WindowState == WindowState.Minimized)
             {
@@ -1522,7 +1672,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
         if (showMessage)
         {
-            WinForms.MessageBox.Show($"Saved session:\n{path}", "OpenSteps", WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Information);
+            LocalizedDialog.Show(MessageOwner, Text.Format("SavedSession", path));
         }
     }
 
@@ -1628,19 +1778,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     private bool ShouldIgnoreKeyboard()
     {
-        var foreground = NativeMethodsForApp.GetForegroundWindow();
-        if (foreground == IntPtr.Zero)
-        {
-            return false;
-        }
-
-        var mainHandle = new WindowInteropHelper(this).Handle;
-        if (foreground == mainHandle)
-        {
-            return true;
-        }
-
-        return false;
+        return NativeMethodsForApp.IsCurrentProcessWindow(NativeMethodsForApp.GetForegroundWindow());
     }
     private static ScreenBounds GetVirtualScreenBounds()
     {

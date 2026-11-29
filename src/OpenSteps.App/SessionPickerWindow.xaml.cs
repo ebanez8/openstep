@@ -7,7 +7,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using OpenSteps.Core.Models;
-using WinForms = System.Windows.Forms;
 
 namespace OpenSteps.App;
 
@@ -95,12 +94,7 @@ public partial class SessionPickerWindow : Window, INotifyPropertyChanged
             return;
         }
 
-        var result = WinForms.MessageBox.Show(
-            $"Delete \"{summary.Title}\"?\n\nThis removes the saved session folder from this computer.",
-            "OpenSteps",
-            WinForms.MessageBoxButtons.YesNo,
-            WinForms.MessageBoxIcon.Warning);
-        if (result != WinForms.DialogResult.Yes)
+        if (!LocalizedDialog.Confirm(this, AppText.Current.Text.Format("ConfirmDeleteGuide", summary.Title)))
         {
             return;
         }
