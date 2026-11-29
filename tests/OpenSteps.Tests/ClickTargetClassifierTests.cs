@@ -119,11 +119,11 @@ public sealed class ClickTargetClassifierTests
             openStepsHandle,
             "HwndWrapper",
             "HwndWrapper",
-            "OpenSteps.App",
+            "FrameByStep",
             new HashSet<IntPtr> { openStepsHandle });
 
         Assert.Equal(ClickClassification.OpenStepsWindow, info.Classification);
-        Assert.Equal("Skipped OpenSteps UI click", info.SkipReason);
+        Assert.Equal("Skipped FrameByStep UI click", info.SkipReason);
     }
 
     [Fact]

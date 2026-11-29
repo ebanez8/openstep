@@ -1532,7 +1532,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         _trayIcon = new WinForms.NotifyIcon
         {
             Icon = LoadTrayIcon(),
-            Text = "OpenSteps",
+            Text = "FrameByStep",
             ContextMenuStrip = menu,
             Visible = false
         };
@@ -1548,7 +1548,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
 
         _trayIcon.Visible = true;
-        _trayIcon.Text = $"OpenSteps — {Text.Get("Recording")}";
+        _trayIcon.Text = $"FrameByStep — {Text.Get("Recording")}";
         RefreshTrayMenu();
     }
 
@@ -1570,7 +1570,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
 
         // NotifyIcon.Text is limited to 63 chars; keep it compact.
-        var text = $"OpenSteps · {state} {elapsed:mm\\:ss} · {stepCount}";
+        var text = $"FrameByStep · {state} {elapsed:mm\\:ss} · {stepCount}";
         if (text.Length > 63)
         {
             text = text.Substring(0, 63);

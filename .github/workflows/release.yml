@@ -59,9 +59,9 @@ jobs:
         run: |
           Copy-Item LICENSE artifacts/win-x64/LICENSE.txt
           Copy-Item README.md artifacts/win-x64/README.md
-          $name = "OpenSteps-$env:RELEASE_TAG-win-x64.zip"
-          $exe = "OpenSteps-$env:RELEASE_TAG-win-x64.exe"
-          Copy-Item artifacts/win-x64/OpenSteps.App.exe "artifacts/$exe"
+          $name = "FrameByStep-$env:RELEASE_TAG-win-x64.zip"
+          $exe = "FrameByStep-$env:RELEASE_TAG-win-x64.exe"
+          Copy-Item artifacts/win-x64/FrameByStep.exe "artifacts/$exe"
           Compress-Archive -Path artifacts/win-x64/* -DestinationPath "artifacts/$name"
           $hash = (Get-FileHash "artifacts/$name" -Algorithm SHA256).Hash.ToLowerInvariant()
           "$hash  $name" | Set-Content "artifacts/$name.sha256" -Encoding ascii
@@ -82,5 +82,5 @@ jobs:
           if (-not (Test-Path $notes)) {
             throw "Missing release notes: $notes"
           }
-          gh release create $env:RELEASE_TAG "artifacts/OpenSteps-$env:RELEASE_TAG-win-x64.exe" "artifacts/OpenSteps-$env:RELEASE_TAG-win-x64.exe.sha256" "artifacts/OpenSteps-$env:RELEASE_TAG-win-x64.zip" "artifacts/OpenSteps-$env:RELEASE_TAG-win-x64.zip.sha256" --verify-tag --draft --title "OpenSteps $env:RELEASE_TAG" --notes-file $notes
+          gh release create $env:RELEASE_TAG "artifacts/FrameByStep-$env:RELEASE_TAG-win-x64.exe" "artifacts/FrameByStep-$env:RELEASE_TAG-win-x64.exe.sha256" "artifacts/FrameByStep-$env:RELEASE_TAG-win-x64.zip" "artifacts/FrameByStep-$env:RELEASE_TAG-win-x64.zip.sha256" --verify-tag --draft --title "FrameByStep $env:RELEASE_TAG" --notes-file $notes
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

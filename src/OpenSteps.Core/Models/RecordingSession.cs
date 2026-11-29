@@ -10,7 +10,7 @@ public sealed class RecordingSession
 
     public DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.Now;
 
-    public string Title { get; set; } = "Untitled OpenSteps Guide";
+    public string Title { get; set; } = "Untitled FrameByStep Guide";
 
     public string SessionDirectory { get; set; } = string.Empty;
 

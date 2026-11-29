@@ -1,10 +1,12 @@
-# OpenSteps
+# FrameByStep
+
+<img src="img/FrameByStep.png" width="64" height="64" alt="FrameByStep logosu" />
 
 **Windows’ta iş akışınızı kaydedin, adımları düzenleyin ve tek bir HTML dosyasıyla paylaşın.**
 
-OpenSteps, ekran görüntüleri ve tıklamalarla adım adım rehber hazırlayan açık kaynaklı bir Windows uygulamasıdır. Paylaştığınız rehber Edge veya Chrome’da çevrimdışı açılır.
+FrameByStep, ekran görüntüleri ve tıklamalarla adım adım rehber hazırlayan açık kaynaklı bir Windows uygulamasıdır. Paylaştığınız rehber Edge veya Chrome’da çevrimdışı açılır.
 
-[**Windows için indir**](https://github.com/b061raporlama-hash/openstep/releases/latest) · [Sürüm notları](docs/releases/v1.1.1.md) · [Hata bildir](https://github.com/b061raporlama-hash/openstep/issues)
+[**Windows için indir**](https://github.com/aydncskn/openstep/releases/latest) · [Sürüm notları](docs/releases/v1.2.0.md) · [Hata bildir](https://github.com/aydncskn/openstep/issues)
 
 <p align="center">
   <a href="img/current/html-guide.png"><img src="img/current/html-guide.png" alt="OpenSteps HTML rehberinde adım listesi, Not Defteri’ndeki örnek iş akışı ve gezinme düğmeleri" /></a>
@@ -23,9 +25,9 @@ OpenSteps, ekran görüntüleri ve tıklamalarla adım adım rehber hazırlayan 
 
 ## İndir ve çalıştır
 
-1. [Son sürümün](https://github.com/b061raporlama-hash/openstep/releases/latest) **Assets** bölümünden `OpenSteps-v1.1.1-win-x64.exe` dosyasını indirin.
+1. [Son sürümün](https://github.com/aydncskn/openstep/releases/latest) **Assets** bölümünden `FrameByStep-v1.2.0-win-x64.exe` dosyasını indirin.
 2. İndirdiğiniz dosyayı çalıştırın. Uygulama taşınabilirdir ve doğrudan EXE dosyasından başlatılır.
-3. ZIP paketini tercih ederseniz çıkarıp içindeki `OpenSteps.App.exe` dosyasını çalıştırın.
+3. ZIP paketini tercih ederseniz çıkarıp içindeki `FrameByStep.exe` dosyasını çalıştırın.
 
 **Desteklenen işletim sistemi** Windows 11 x64. Taşınabilir paket .NET 10 çalışma zamanını içerir. Uygulama imzasız olduğu için Windows SmartScreen ilk açılışta uyarı gösterebilir. İndirdiğiniz EXE veya ZIP dosyasının SHA‑256 değerini aynı adlı `.sha256` dosyasıyla karşılaştırabilirsiniz.
 
@@ -39,7 +41,7 @@ Kayıt çubuğunda **Yakalama** menüsünden **Etkin Ekran**, **Tüm Masaüstü*
   <a href="img/current/recorder.png"><img src="img/current/recorder.png" alt="OpenSteps kayıt çubuğunda Etkin Pencere modu ve kaydı başlatma düğmesi" /></a>
 </p>
 
-Kayıt sırasında alt çubuk gizlenir. Ekranın üstündeki yüzen kontrol adım sayısını ve **Kaydı Durdur** düğmesini gösterir. OpenSteps sol, sağ ve çift tıklamaları ekran görüntüsü, tıklama işareti ve uygulamanın sağladığı arayüz bilgileriyle kaydeder. OpenSteps’in kendi arayüzüne, görev çubuğuna ve sistem tepsisine yapılan tıklamalar filtrelenir.
+Kayıt sırasında alt çubuk gizlenir. Ekranın üstündeki yüzen kontrol adım sayısını ve **Kaydı Durdur** düğmesini gösterir. FrameByStep sol, sağ ve çift tıklamaları ekran görüntüsü, tıklama işareti ve uygulamanın sağladığı arayüz bilgileriyle kaydeder. FrameByStep’in kendi arayüzüne, görev çubuğuna ve sistem tepsisine yapılan tıklamalar filtrelenir.
 
 ### 2. Kaydedin veya düzenleyin
 
@@ -57,11 +59,11 @@ Düzenleyicide şunları yapabilirsiniz:
 - Dikdörtgen, ok, yarı saydam vurgu ve sıralı sayı/harf işaretleri ekleyin.
 - Yanlış yakalanan bir görüntüyü dosyadan içe aktararak veya panodan yapıştırarak değiştirin.
 
-OpenSteps görsel düzenlemelerini yeni bir PNG kopyasına kaydeder. Düzenlenmiş rehberi **Rehberi dışa aktar** ile tekrar HTML olarak kaydedebilirsiniz.
+FrameByStep görsel düzenlemelerini yeni bir PNG kopyasına kaydeder. Düzenlenmiş rehberi **Rehberi dışa aktar** ile tekrar HTML olarak kaydedebilirsiniz.
 
 ### 3. Tek dosyayla paylaşın
 
-Kaydettiğiniz `.html` dosyası ekran görüntülerini, açıklamaları ve görüntüleyiciyi birlikte içerir. Ayrı bir görsel klasörü veya OpenSteps kurulumu gerektirmez.
+Kaydettiğiniz `.html` dosyası ekran görüntülerini, açıklamaları ve görüntüleyiciyi birlikte içerir. Ayrı bir görsel klasörü veya FrameByStep kurulumu gerektirmez.
 
 | HTML görüntüleyicisinde | Kullanım |
 | --- | --- |
@@ -73,7 +75,7 @@ Kaydettiğiniz `.html` dosyası ekran görüntülerini, açıklamaları ve gör�
 
 ## Yerel kayıt ve gizlilik
 
-OpenSteps hesap gerektirmez, ekran görüntülerini sunucuya yüklemez ve telemetri içermez. Oturumlar şu klasörde tutulur:
+FrameByStep hesap gerektirmez, ekran görüntülerini sunucuya yüklemez ve telemetri içermez. Oturumlar şu klasörde tutulur:
 
 ```text
 %LOCALAPPDATA%\OpenSteps\Sessions
@@ -87,7 +89,7 @@ Yazı yazma eylemi algılanır, ancak yazılan karakterler saklanmaz. `Enter`, `
 
 ## Bilinen sınırlar
 
-- Yönetici olarak çalışan uygulamalar, OpenSteps aynı yetkiyle çalışmıyorsa yakalama veya arayüz bilgilerine erişimi engelleyebilir.
+- Yönetici olarak çalışan uygulamalar, FrameByStep aynı yetkiyle çalışmıyorsa yakalama veya arayüz bilgilerine erişimi engelleyebilir.
 - Bazı uygulamalar yeterli arayüz bilgisi sağlamaz; otomatik adım başlıklarını düzenlemek gerekebilir.
 - Etkin pencerenin sınırları, tam ekran uygulamalar ve korumalı içerik ekran yakalamayı etkileyebilir.
 - Masaüstü uygulamasının mevcut dışa aktarma akışı tek dosyalık HTML üretir.
@@ -111,6 +113,6 @@ Depoda `OpenSteps.App` masaüstü arayüzünü, `OpenSteps.Capture` Windows yaka
 
 ## Projenin kökeni ve lisans
 
-Bu depo, [ebanez8/openstep](https://github.com/ebanez8/openstep) projesinden çatallanmıştır. Tek dosyalık etkileşimli HTML rehberi, Türkçe görüntüleyici kontrolleri ve yüzen kayıt kontrolü bu çatalda geliştirilmiştir. Ekran görüntüleri OpenSteps v1.1.1’den alınmıştır.
+FrameByStep, daha önce OpenSteps adıyla yayımlandı. Bu depo, [ebanez8/openstep](https://github.com/ebanez8/openstep) projesinden çatallanmıştır. Tek dosyalık etkileşimli HTML rehberi, Türkçe görüntüleyici kontrolleri ve yüzen kayıt kontrolü bu çatalda geliştirilmiştir. Örnek ekran görüntüleri önceki OpenSteps v1.1.1 sürümünden alınmıştır.
 
 MIT lisansı ile dağıtılır. Kaynak projenin ve katkı sahiplerinin lisans bildirimi [LICENSE](LICENSE) dosyasında korunur.

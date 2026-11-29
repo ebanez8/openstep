@@ -94,7 +94,7 @@ public sealed class ClickTargetClassifier
             || (rootHwnd != IntPtr.Zero && openStepsWindowHandles.Contains(rootHwnd)))
         {
             info.Classification = ClickClassification.OpenStepsWindow;
-            info.SkipReason = "Skipped OpenSteps UI click";
+            info.SkipReason = "Skipped FrameByStep UI click";
             return info;
         }
 

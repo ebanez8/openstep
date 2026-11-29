@@ -6,8 +6,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="..\..\img\OpenShelf.png">
-      <Link>img\OpenShelf.png</Link>
+    <Resource Include="..\..\img\FrameByStep.png">
+      <Link>img\FrameByStep.png</Link>
     </Resource>
   </ItemGroup>
 
@@ -19,11 +19,12 @@
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
-    <ApplicationIcon>Assets\OpenSteps.ico</ApplicationIcon>
-    <Version>1.1.1</Version>
-    <AssemblyVersion>1.1.1.0</AssemblyVersion>
-    <FileVersion>1.1.1.0</FileVersion>
-    <Product>OpenSteps</Product>
+    <ApplicationIcon>Assets\FrameByStep.ico</ApplicationIcon>
+    <AssemblyName>FrameByStep</AssemblyName>
+    <Version>1.2.0</Version>
+    <AssemblyVersion>1.2.0.0</AssemblyVersion>
+    <FileVersion>1.2.0.0</FileVersion>
+    <Product>FrameByStep</Product>
     <Authors>OpenSteps contributors</Authors>
   </PropertyGroup>
 

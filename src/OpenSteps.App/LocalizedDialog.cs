@@ -20,7 +20,7 @@ internal static class LocalizedDialog
         var text = AppText.Current.Text;
         var dialog = new Window
         {
-            Title = "OpenSteps",
+            Title = "FrameByStep",
             Language = System.Windows.Markup.XmlLanguage.GetLanguage(text.Culture.IetfLanguageTag),
             Width = 430,
             SizeToContent = SizeToContent.Height,

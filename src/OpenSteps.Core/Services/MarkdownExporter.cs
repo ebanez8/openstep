@@ -43,7 +43,7 @@ public sealed class MarkdownExporter
             safe = safe[..80].Trim();
         }
 
-        return string.IsNullOrWhiteSpace(safe) ? "OpenSteps Guide" : safe;
+        return string.IsNullOrWhiteSpace(safe) ? "FrameByStep Guide" : safe;
     }
 
     public async Task<ExportResult> ExportAsync(RecordingSession session, string parentFolder, CancellationToken cancellationToken = default)
@@ -160,8 +160,8 @@ public sealed class MarkdownExporter
         html.AppendLine("</style>");
         html.AppendLine("</head>");
         html.AppendLine("<body><main>");
-        html.AppendLine($"<h1>{Encode(string.IsNullOrWhiteSpace(session.Title) ? "Untitled OpenSteps Guide" : session.Title.Trim())}</h1>");
-        html.AppendLine("<p>Created with OpenSteps.</p>");
+        html.AppendLine($"<h1>{Encode(string.IsNullOrWhiteSpace(session.Title) ? "Untitled FrameByStep Guide" : session.Title.Trim())}</h1>");
+        html.AppendLine("<p>Created with FrameByStep.</p>");
 
         for (var i = 0; i < session.Steps.Count; i++)
         {

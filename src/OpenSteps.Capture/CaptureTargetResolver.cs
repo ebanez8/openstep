@@ -6,7 +6,7 @@ public sealed class CaptureTargetResolver
     {
         if (immediateTarget.Classification == ClickClassification.OpenStepsWindow)
         {
-            return Skip("SkippedOpenSteps", immediateTarget.SkipReason ?? "Skipped OpenSteps UI click");
+            return Skip("SkippedOpenSteps", immediateTarget.SkipReason ?? "Skipped FrameByStep UI click");
         }
 
         if (immediateTarget.Classification == ClickClassification.TaskbarOrShell)
@@ -40,7 +40,7 @@ public sealed class CaptureTargetResolver
 
         if (foregroundAfterDelay?.Classification == ClickClassification.OpenStepsWindow)
         {
-            return Skip("ForegroundAfterDelay", "Foreground remained OpenSteps after activation delay");
+            return Skip("ForegroundAfterDelay", "Foreground remained FrameByStep after activation delay");
         }
 
         return Skip("Unknown", "No safe capture target could be resolved");

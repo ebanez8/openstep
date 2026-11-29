@@ -10,7 +10,7 @@ public sealed class MarkdownBuilder
         var markdown = new StringBuilder();
         markdown.AppendLine($"# {EscapeHeading(session.Title)}");
         markdown.AppendLine();
-        markdown.AppendLine("Created with OpenSteps.");
+        markdown.AppendLine("Created with FrameByStep.");
         markdown.AppendLine();
 
         for (var i = 0; i < session.Steps.Count; i++)
@@ -40,7 +40,7 @@ public sealed class MarkdownBuilder
 
     private static string EscapeHeading(string value)
     {
-        return string.IsNullOrWhiteSpace(value) ? "Untitled OpenSteps Guide" : value.Trim();
+        return string.IsNullOrWhiteSpace(value) ? "Untitled FrameByStep Guide" : value.Trim();
     }
 
     private static string? GetExportScreenshotPath(RecordedStep step)

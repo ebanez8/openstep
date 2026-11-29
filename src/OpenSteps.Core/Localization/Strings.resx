@@ -51,9 +51,9 @@
   <data name="Feedback" xml:space="preserve"><value>Feedback</value></data>
   <data name="FeedbackOpenFailed" xml:space="preserve"><value>The email app could not be opened. You can enter the address shown in Settings in your email app.</value></data>
   <data name="FullDesktop" xml:space="preserve"><value>Full Desktop</value></data>
-  <data name="GuideDefaultTitle" xml:space="preserve"><value>OpenSteps Guide {0:yyyy-MM-dd HH.mm}</value></data>
+  <data name="GuideDefaultTitle" xml:space="preserve"><value>FrameByStep Guide {0:yyyy-MM-dd HH.mm}</value></data>
   <data name="GuideTitleCaption" xml:space="preserve"><value>GUIDE TITLE</value></data>
-  <data name="GuideTitleFallback" xml:space="preserve"><value>OpenSteps Guide</value></data>
+  <data name="GuideTitleFallback" xml:space="preserve"><value>FrameByStep Guide</value></data>
   <data name="GuideTitle" xml:space="preserve"><value>Guide title</value></data>
   <data name="Highlight" xml:space="preserve"><value>Highlight</value></data>
   <data name="HtmlArrowHint" xml:space="preserve"><value>Use the arrow keys to navigate</value></data>
@@ -67,7 +67,7 @@
   <data name="HtmlGuideReady" xml:space="preserve"><value>Your HTML guide is ready.</value></data>
   <data name="HtmlHelpHeading" xml:space="preserve"><value>Navigating the recording</value></data>
   <data name="HtmlHelpNavigation" xml:space="preserve"><value>Use Previous and Next, the step list or the ← and → arrow keys. Home goes to the first step and End goes to the last.</value></data>
-  <data name="HtmlHelpOffline" xml:space="preserve"><value>Descriptions come from the OpenSteps recording. This file works offline.</value></data>
+  <data name="HtmlHelpOffline" xml:space="preserve"><value>Descriptions come from the FrameByStep recording. This file works offline.</value></data>
   <data name="HtmlHelpZoom" xml:space="preserve"><value>Click the image or use + and − to zoom. Fit and Esc fit the image to the screen. You can also press F11 for browser full screen.</value></data>
   <data name="HtmlHelp" xml:space="preserve"><value>Help</value></data>
   <data name="HtmlImageZoom" xml:space="preserve"><value>Image zoom</value></data>
@@ -122,7 +122,7 @@
   <data name="RecordMore" xml:space="preserve"><value>Record more steps</value></data>
   <data name="RecordingExportFailed" xml:space="preserve"><value>Recording could not be exported:&#10;{0}</value></data>
   <data name="RecordingStartFailed" xml:space="preserve"><value>Recording could not start:&#10;{0}</value></data>
-  <data name="RecordingWindow" xml:space="preserve"><value>OpenSteps recording</value></data>
+  <data name="RecordingWindow" xml:space="preserve"><value>FrameByStep recording</value></data>
   <data name="Recording" xml:space="preserve"><value>Recording</value></data>
   <data name="RectangleShort" xml:space="preserve"><value>Rect</value></data>
   <data name="Redacted" xml:space="preserve"><value>Redacted</value></data>

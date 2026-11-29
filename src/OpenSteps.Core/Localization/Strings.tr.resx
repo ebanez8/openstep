@@ -51,9 +51,9 @@
   <data name="Feedback" xml:space="preserve"><value>Geri bildirim</value></data>
   <data name="FeedbackOpenFailed" xml:space="preserve"><value>E-posta uygulaması açılamadı. Ayarlar’da gösterilen adresi e-posta uygulamanıza elle girebilirsiniz.</value></data>
   <data name="FullDesktop" xml:space="preserve"><value>Tüm Masaüstü</value></data>
-  <data name="GuideDefaultTitle" xml:space="preserve"><value>OpenSteps Rehberi {0:yyyy-MM-dd HH.mm}</value></data>
+  <data name="GuideDefaultTitle" xml:space="preserve"><value>FrameByStep Rehberi {0:yyyy-MM-dd HH.mm}</value></data>
   <data name="GuideTitleCaption" xml:space="preserve"><value>REHBER BAŞLIĞI</value></data>
-  <data name="GuideTitleFallback" xml:space="preserve"><value>OpenSteps Rehberi</value></data>
+  <data name="GuideTitleFallback" xml:space="preserve"><value>FrameByStep Rehberi</value></data>
   <data name="GuideTitle" xml:space="preserve"><value>Rehber başlığı</value></data>
   <data name="Highlight" xml:space="preserve"><value>Vurgula</value></data>
   <data name="HtmlArrowHint" xml:space="preserve"><value>tuşları ile gezinebilirsiniz</value></data>
@@ -67,7 +67,7 @@
   <data name="HtmlGuideReady" xml:space="preserve"><value>HTML rehberiniz hazır.</value></data>
   <data name="HtmlHelpHeading" xml:space="preserve"><value>Kayıtta gezinme</value></data>
   <data name="HtmlHelpNavigation" xml:space="preserve"><value>Önceki / Sonraki düğmeleri, sol taraftaki adımlar veya klavyenin ← / → tuşlarını kullanın. Home ilk, End son adıma gider.</value></data>
-  <data name="HtmlHelpOffline" xml:space="preserve"><value>Açıklamalar OpenSteps kaydından alınmıştır. Bu dosya internet bağlantısı olmadan çalışır.</value></data>
+  <data name="HtmlHelpOffline" xml:space="preserve"><value>Açıklamalar FrameByStep kaydından alınmıştır. Bu dosya internet bağlantısı olmadan çalışır.</value></data>
   <data name="HtmlHelpZoom" xml:space="preserve"><value>Görsele tıklayarak veya + / − ile yakınlaştırın. Sığdır düğmesi ve Esc tuşu görseli ekrana sığdırır. Tam ekran için tarayıcınızın F11 tuşunu da kullanabilirsiniz.</value></data>
   <data name="HtmlHelp" xml:space="preserve"><value>Kullanım bilgisi</value></data>
   <data name="HtmlImageZoom" xml:space="preserve"><value>Görsel yakınlaştırma</value></data>
@@ -122,7 +122,7 @@
   <data name="RecordMore" xml:space="preserve"><value>Daha fazla adım kaydet</value></data>
   <data name="RecordingExportFailed" xml:space="preserve"><value>Kayıt dışa aktarılamadı.&#10;{0}</value></data>
   <data name="RecordingStartFailed" xml:space="preserve"><value>Kayıt başlatılamadı.&#10;{0}</value></data>
-  <data name="RecordingWindow" xml:space="preserve"><value>OpenSteps kaydı</value></data>
+  <data name="RecordingWindow" xml:space="preserve"><value>FrameByStep kaydı</value></data>
   <data name="Recording" xml:space="preserve"><value>Kayıt sürüyor</value></data>
   <data name="RectangleShort" xml:space="preserve"><value>Dikdörtgen</value></data>
   <data name="Redacted" xml:space="preserve"><value>Gizlendi</value></data>

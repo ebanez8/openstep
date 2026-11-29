@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
         Language="{DynamicResource Loc.Culture}"
-        Title="OpenSteps" Height="76" Width="780" MinHeight="76" MinWidth="780"
+        Title="FrameByStep" Height="76" Width="780" MinHeight="76" MinWidth="780"
         WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True"
         Background="Transparent" Topmost="True">
     <Window.Resources>
@@ -139,7 +139,9 @@
                         PreviewMouseLeftButtonDown="MoveControl_MouseLeftButtonDown"
                         Style="{StaticResource PillIconButton}"
                         Cursor="SizeAll" />
-                <TextBlock Text="OpenSteps"
+                <Image Source="{Binding Icon, RelativeSource={RelativeSource AncestorType=Window}}"
+                       Width="18" Height="18" Margin="4,0,2,0" VerticalAlignment="Center" />
+                <TextBlock Text="FrameByStep"
                            Foreground="{StaticResource TextPrimaryBrush}"
                            FontWeight="SemiBold"
                            FontSize="13.5"

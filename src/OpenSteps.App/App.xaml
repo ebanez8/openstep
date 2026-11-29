@@ -46,7 +46,7 @@
             <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI, Aptos" />
             <Setter Property="FontSize" Value="13" />
             <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
-            <Setter Property="Icon" Value="pack://application:,,,/img/OpenShelf.png" />
+            <Setter Property="Icon" Value="pack://application:,,,/img/FrameByStep.png" />
             <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
             <Setter Property="TextOptions.TextRenderingMode" Value="ClearType" />
             <Setter Property="UseLayoutRounding" Value="True" />

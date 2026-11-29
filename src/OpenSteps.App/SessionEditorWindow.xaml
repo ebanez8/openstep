@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:OpenSteps.App"
         Language="{DynamicResource Loc.Culture}"
-        Title="OpenSteps" Width="1160" Height="780" MinWidth="940" MinHeight="620"
+        Title="FrameByStep" Width="1160" Height="780" MinWidth="940" MinHeight="620"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource AppBackgroundBrush}">
     <Window.Resources>
