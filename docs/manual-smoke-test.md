@@ -24,8 +24,15 @@ Use a Windows 11 x64 desktop and sample data. Test the Release package on the de
 3. Select **Export guide** and save a single `.html` file. Copy only that file to a different folder. Open it from disk in Edge and Chrome in an offline environment, or use each browser's offline network setting. Confirm the screenshots, titles, descriptions, and thumbnails are present and there are no external requests.
 4. Verify previous and next controls, direct step selection, arrow keys, Home and End, and fit-to-screen. Include `<`, `>`, `&`, quotes, and Turkish characters in a sample title and check that they display as text.
 
+## Application and export language
+
+1. With a fresh or pre-v1.1 settings file, confirm **System language** is selected. Start on a Turkish Windows display language and confirm Turkish, then start on an English or another Windows display language and confirm English.
+2. Change from **Türkçe** to **English** in the recorder settings. Check that the recorder and any open saved-guide picker update without a restart. Open the editor and change back. Verify the capture options, recording island and tray, saved guides, screenshot preview, crop and annotation tools, and export result are translated. Check the toolbars and dialogs at the minimum window sizes.
+3. Restart and verify the explicit choice and capture mode are still selected. Change back to **System language** and verify it follows Windows again.
+4. Record a short guide and export it in each language. Open both files offline in Edge and Chrome. Check labels, step navigation, help, slideshow and zoom, and verify previously written titles and descriptions stay as entered.
+
 ## Draft package
 
 1. Download the EXE, ZIP, and their SHA-256 files from the GitHub draft. Verify both hashes. Extract the ZIP and verify that `OpenSteps.App.exe` has the same hash as the standalone EXE. Check that the README and license are present.
-2. Verify the EXE file version is `1.0.0.0` for v1.0.0. Run both launch paths in the clean Windows environment. Record and export a sample guide without installing .NET, then open the exported HTML.
+2. Verify the EXE file version matches the release tag, for example `1.1.0.0` for v1.1.0. Run both launch paths in the clean Windows environment. Record and export a sample guide without installing .NET, then open the exported HTML.
 3. Publish the draft as **Latest** after the required checks pass. Record the Actions run and verify the public release, tag commit, and asset links.

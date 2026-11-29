@@ -1,7 +1,8 @@
-using System.Globalization;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using System.Text.Unicode;
+using OpenSteps.Core.Localization;
 using OpenSteps.Core.Models;
 
 namespace OpenSteps.Core.Services;
@@ -10,7 +11,24 @@ public sealed class SingleHtmlExporter
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
-    public async Task<ExportResult> ExportAsync(RecordingSession session, string outputFilePath, CancellationToken cancellationToken = default)
+    private static readonly HtmlEncoder ViewerTextEncoder = HtmlEncoder.Create(UnicodeRanges.All);
+
+    public Task<ExportResult> ExportAsync(RecordingSession session, string outputFilePath, CancellationToken cancellationToken = default)
+    {
+        return ExportAsync(session, outputFilePath, LocalizedText.Turkish, LocalizedText.English, cancellationToken);
+    }
+
+    public Task<ExportResult> ExportAsync(RecordingSession session, string outputFilePath, LocalizedText text, CancellationToken cancellationToken)
+    {
+        return ExportAsync(session, outputFilePath, text, text, cancellationToken);
+    }
+
+    private static async Task<ExportResult> ExportAsync(
+        RecordingSession session,
+        string outputFilePath,
+        LocalizedText viewerText,
+        LocalizedText warningText,
+        CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
         var steps = new List<ExportStep>();
@@ -20,7 +38,7 @@ public sealed class SingleHtmlExporter
             cancellationToken.ThrowIfCancellationRequested();
             var step = session.Steps[i];
             var number = i + 1;
-            var title = string.IsNullOrWhiteSpace(step.DisplayTitle) ? $"Adım {number}" : step.DisplayTitle;
+            var title = string.IsNullOrWhiteSpace(step.DisplayTitle) ? viewerText.Format("StepNumber", number) : step.DisplayTitle;
             var description = string.IsNullOrWhiteSpace(step.UserDescription)
                 ? title
                 : $"{title}\n{step.UserDescription}";
@@ -35,7 +53,7 @@ public sealed class SingleHtmlExporter
                 }
                 else
                 {
-                    warnings.Add($"Step {number} screenshot was missing and was skipped.");
+                    warnings.Add(warningText.Format("HtmlMissingScreenshot", number));
                 }
             }
 
@@ -45,14 +63,30 @@ public sealed class SingleHtmlExporter
         using var stream = typeof(SingleHtmlExporter).Assembly.GetManifestResourceStream("OpenSteps.SingleHtmlViewer.html")!;
         using var reader = new StreamReader(stream);
         var template = await reader.ReadToEndAsync(cancellationToken);
-        var sessionTitle = string.IsNullOrWhiteSpace(session.Title) ? "OpenSteps Guide" : session.Title.Trim();
+        var sessionTitle = string.IsNullOrWhiteSpace(session.Title) ? warningText.Get("GuideTitleFallback") : session.Title.Trim();
         var json = JsonSerializer.Serialize(steps, JsonOptions);
+        var viewerLabels = new
+        {
+            stepNumber = viewerText.Get("StepNumber"),
+            stepCard = viewerText.Get("HtmlStepCard"),
+            stepCounter = viewerText.Get("HtmlStepCounter"),
+            stepImageAlt = viewerText.Get("HtmlStepImageAlt"),
+            missingThumbnail = viewerText.Get("HtmlMissingThumbnail"),
+            missingImage = viewerText.Get("HtmlMissingImage"),
+            fit = viewerText.Get("HtmlFit"),
+            fullscreen = viewerText.Get("HtmlFullscreen"),
+            exitFullscreen = viewerText.Get("HtmlExitFullscreen")
+        };
+
         // Replace in one pass so placeholder-like user text remains literal.
-        var html = Regex.Replace(template, @"\{\{(TITLE|STEP_COUNT|STEP_DATA)\}\}", match => match.Groups[1].Value switch
+        var html = Regex.Replace(template, @"\{\{(TITLE|LANG|STEP_DATA|VIEWER_LABELS|Html\w+|Close)\}\}", match => match.Groups[1].Value switch
         {
             "TITLE" => HtmlEncoder.Default.Encode(sessionTitle),
-            "STEP_COUNT" => steps.Count.ToString(CultureInfo.InvariantCulture),
-            _ => json
+            "LANG" => viewerText.Culture.TwoLetterISOLanguageName,
+            "STEP_DATA" => json,
+            "VIEWER_LABELS" => JsonSerializer.Serialize(viewerLabels, JsonOptions),
+            "HtmlSteps" => ViewerTextEncoder.Encode(viewerText.Format("HtmlSteps", steps.Count)),
+            var key => ViewerTextEncoder.Encode(viewerText.Get(key))
         });
         var fullPath = Path.GetFullPath(outputFilePath);
         await File.WriteAllTextAsync(fullPath, html, cancellationToken);

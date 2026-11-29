@@ -1,17 +1,18 @@
 <Window x:Class="OpenSteps.App.CropWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Crop Screenshot" Width="980" Height="720" MinWidth="640" MinHeight="420"
+        Language="{DynamicResource Loc.Culture}"
+        Title="{DynamicResource Loc.CropScreenshot}" Width="980" Height="720" MinWidth="640" MinHeight="420"
         WindowStartupLocation="CenterOwner"
         Background="{StaticResource AppBackgroundBrush}">
     <DockPanel Margin="16">
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
-            <Button Content="Reset Selection" Click="ResetSelection_Click"
+            <Button Content="{DynamicResource Loc.ResetSelection}" Click="ResetSelection_Click"
                     Padding="16,0" Height="34" />
-            <Button Content="Apply" Click="Apply_Click"
+            <Button Content="{DynamicResource Loc.Apply}" Click="Apply_Click"
                     Margin="10,0,0,0" Padding="16,0" Height="34"
                     Style="{StaticResource PrimaryActionButton}" />
-            <Button Content="Cancel" Click="Cancel_Click"
+            <Button Content="{DynamicResource Loc.Cancel}" Click="Cancel_Click"
                     Margin="10,0,0,0" Padding="16,0" Height="34" />
         </StackPanel>
 

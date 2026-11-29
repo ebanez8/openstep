@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using System.Text.Json;
+using OpenSteps.Core.Localization;
 using OpenSteps.Core.Models;
 using OpenSteps.Core.Services;
 
@@ -223,6 +224,36 @@ public sealed class SingleHtmlExporterTests : IDisposable
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => new SingleHtmlExporter().ExportAsync(new RecordingSession(), output, cancellation.Token));
 
         Assert.False(File.Exists(output));
+    }
+
+    [Theory]
+    [InlineData("en", "Next", "Step 1", "Step 2 screenshot was missing and was skipped.")]
+    [InlineData("tr", "Sonraki", "Adım 1", "2. adımın ekran görüntüsü bulunamadığı için atlandı.")]
+    public async Task SingleHtml_LocalizesViewerAndWarningsWhilePreservingGuideContent(
+        string language, string next, string firstStep, string warning)
+    {
+        Directory.CreateDirectory(_temp);
+        var output = Path.Combine(_temp, "localized.html");
+        var session = new RecordingSession { Title = "Örnek {{HtmlNext}}" };
+        session.Steps.Add(new RecordedStep { GeneratedTitle = "" });
+        session.Steps.Add(new RecordedStep
+        {
+            UserTitle = "User’s <Title>",
+            UserDescription = "Başlık {{HtmlPrevious}}",
+            ScreenshotPath = Path.Combine(_temp, "missing.png")
+        });
+        var text = language == "tr" ? LocalizedText.Turkish : LocalizedText.English;
+
+        var result = await new SingleHtmlExporter().ExportAsync(session, output, text, CancellationToken.None);
+        var html = await File.ReadAllTextAsync(result.SingleHtmlPath);
+
+        Assert.Contains($"<html lang=\"{language}\">", html);
+        Assert.Contains($">{next} &nbsp; →</button>", html);
+        Assert.Equal(firstStep, ReadSteps(html)[0].GetProperty("description").GetString());
+        Assert.Equal("User’s <Title>\nBaşlık {{HtmlPrevious}}", ReadSteps(html)[1].GetProperty("description").GetString());
+        Assert.Equal(warning, Assert.Single(result.Warnings));
+        Assert.Contains(session.Title, System.Net.WebUtility.HtmlDecode(html));
+        Assert.DoesNotContain("{{VIEWER_LABELS}}", html);
     }
 
     private Task<ExportResult> ExportDirectAsync(RecordingSession session)

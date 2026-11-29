@@ -48,8 +48,9 @@ public partial class RecordingIslandWindow : Window
 
     internal void UpdateStatus(int count, bool paused)
     {
-        StepCountText.Text = $"{count} {(count == 1 ? "step" : "steps")}";
-        StopLabel.Text = paused ? "Paused · Stop" : "Stop Recording";
+        var text = AppText.Current.Text;
+        StepCountText.Text = text.StepCount(count);
+        StopLabel.Text = text.Get(paused ? "IslandPausedStop" : "IslandStopRecording");
     }
 
     internal void EnsureTopmost()

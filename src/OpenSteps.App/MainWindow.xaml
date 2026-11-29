@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
+        Language="{DynamicResource Loc.Culture}"
         Title="OpenSteps" Height="76" Width="780" MinHeight="76" MinWidth="780"
         WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True"
         Background="Transparent" Topmost="True">
@@ -130,11 +131,11 @@
                 <DropShadowEffect Color="#1F2937" BlurRadius="28" ShadowDepth="4" Opacity="0.18" />
             </Border.Effect>
 
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <DockPanel VerticalAlignment="Center">
 
                 <!--  Brand + drag handle  -->
                 <Button Content="&#xE700;"
-                        ToolTip="Drag to move"
+                        ToolTip="{DynamicResource Loc.DragToMove}" AutomationProperties.Name="{DynamicResource Loc.DragToMove}"
                         PreviewMouseLeftButtonDown="MoveControl_MouseLeftButtonDown"
                         Style="{StaticResource PillIconButton}"
                         Cursor="SizeAll" />
@@ -148,60 +149,75 @@
                 <Rectangle Style="{StaticResource Divider}" Margin="14,0,12,0" />
 
                 <!--  Capture mode  -->
-                <TextBlock Text="Capture"
+                <TextBlock Text="{DynamicResource Loc.Capture}"
                            Foreground="{StaticResource TextMutedBrush}"
                            FontSize="12"
                            VerticalAlignment="Center"
                            Margin="0,0,8,0" />
-                <ComboBox ItemsSource="{Binding ScreenshotModeOptions}"
-                          DisplayMemberPath="DisplayName"
-                          SelectedValuePath="Mode"
-                          SelectedValue="{Binding ScreenshotMode, Mode=TwoWay}"
-                          Width="158"
+                <ComboBox AutomationProperties.Name="{DynamicResource Loc.Capture}" ItemsSource="{Binding ScreenshotModeOptions}"
+                          SelectedItem="{Binding ScreenshotMode, Mode=TwoWay}"
+                          Width="164"
                           Style="{StaticResource PillComboBox}"
-                          ToolTip="Active monitor captures the monitor containing the click. Full desktop captures all visible monitors. Active window captures the foreground window when possible and falls back to full desktop if needed." />
+                          ToolTip="{DynamicResource Loc.CaptureModeHint}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Converter={StaticResource LocalizedValue}}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
 
                 <Rectangle Style="{StaticResource Divider}" />
 
                 <!--  Record / Pause / Stop / Test  -->
                 <Button x:Name="StartRecordingButton"
                         Content="&#xE7C8;"
-                        ToolTip="Start recording"
+                        ToolTip="{DynamicResource Loc.StartRecording}" AutomationProperties.Name="{DynamicResource Loc.StartRecording}"
                         Click="StartRecording_Click"
                         Style="{StaticResource PrimaryPillIconButton}" />
                 <Button x:Name="PauseRecordingButton"
                         Content="&#xE769;"
-                        ToolTip="Pause recording"
+                        ToolTip="{DynamicResource Loc.PauseRecording}" AutomationProperties.Name="{DynamicResource Loc.PauseRecording}"
                         Click="PauseRecording_Click"
                         Style="{StaticResource PrimaryPillIconButton}"
                         Margin="8,0,0,0"
                         Visibility="Collapsed" />
                 <Button x:Name="StopRecordingButton"
                         Content="&#xE71A;"
-                        ToolTip="Stop recording"
+                        ToolTip="{DynamicResource Loc.StopRecording}" AutomationProperties.Name="{DynamicResource Loc.StopRecording}"
                         Click="StopRecording_Click"
                         Style="{StaticResource DangerPillIconButton}"
                         Margin="8,0,0,0"
                         Visibility="Collapsed" />
                 <Button Content="&#xE722;"
-                        ToolTip="Capture test step"
+                        ToolTip="{DynamicResource Loc.CaptureTestStep}" AutomationProperties.Name="{DynamicResource Loc.CaptureTestStep}"
                         Click="CaptureTestStep_Click"
                         Style="{StaticResource PillIconButton}"
                         Margin="8,0,0,0" />
                 <Button Content="&#xE8B7;"
-                        ToolTip="Saved guides"
+                        ToolTip="{DynamicResource Loc.SavedGuides}" AutomationProperties.Name="{DynamicResource Loc.SavedGuides}"
                         Click="OpenPreviousSession_Click"
                         Style="{StaticResource PillIconButton}"
                         Margin="2,0,0,0" />
 
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Rectangle Style="{StaticResource Divider}" Margin="4,0,8,0" />
+
+
+                    <Button x:Name="SettingsButton" Content="&#xE713;"
+                            ToolTip="{DynamicResource Loc.Settings}" AutomationProperties.Name="{DynamicResource Loc.Settings}"
+                            Click="Settings_Click" Style="{StaticResource PillIconButton}" />
+                    <Button Content="&#xE711;"
+                            ToolTip="{DynamicResource Loc.Close}" AutomationProperties.Name="{DynamicResource Loc.Close}"
+                            Click="Close_Click"
+                            Style="{StaticResource PillIconButton}" />
+                </StackPanel>
+
                 <!--  Status  -->
-                <StackPanel x:Name="StatusPanel"
-                            Orientation="Horizontal"
+                <DockPanel x:Name="StatusPanel"
                             VerticalAlignment="Center"
-                            MinWidth="150"
                             Margin="14,0,4,0">
                     <Ellipse x:Name="RecordingDot"
-                             Width="9" Height="9"
+                             DockPanel.Dock="Left" Width="9" Height="9"
                              Fill="{StaticResource RecordingBrush}"
                              VerticalAlignment="Center"
                              Margin="0,0,8,0"
@@ -221,17 +237,11 @@
                     </Ellipse>
                     <TextBlock x:Name="RecordingStatusText"
                                Foreground="{StaticResource TextSecondaryBrush}"
-                               FontSize="12.5"
+                               FontSize="12.5" TextWrapping="Wrap"
                                VerticalAlignment="Center" />
-                </StackPanel>
+                </DockPanel>
 
-                <Rectangle Style="{StaticResource Divider}" Margin="4,0,8,0" />
-
-                <Button Content="&#xE711;"
-                        ToolTip="Close"
-                        Click="Close_Click"
-                        Style="{StaticResource PillIconButton}" />
-            </StackPanel>
+            </DockPanel>
         </Border>
     </Grid>
 </Window>

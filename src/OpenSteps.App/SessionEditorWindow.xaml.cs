@@ -58,6 +58,11 @@ public partial class SessionEditorWindow : Window
         await _controller.StartRecordingFromEditorAsync();
     }
 
+    private void Settings_Click(object sender, RoutedEventArgs e)
+    {
+        _controller.ShowSettings(this);
+    }
+
     private async void SaveSession_Click(object sender, RoutedEventArgs e)
     {
         await _controller.SaveSessionFromEditorAsync();

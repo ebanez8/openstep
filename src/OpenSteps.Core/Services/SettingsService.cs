@@ -47,7 +47,18 @@ public sealed class SettingsService : ISettingsService
     public async Task SaveAsync(AppSettings settings)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath) ?? ".");
-        await using var stream = File.Create(SettingsPath);
-        await JsonSerializer.SerializeAsync(stream, settings, JsonOptions);
+        var tempPath = $"{SettingsPath}.{Guid.NewGuid():N}.tmp";
+        try
+        {
+            await using (var stream = File.Create(tempPath))
+            {
+                await JsonSerializer.SerializeAsync(stream, settings, JsonOptions);
+            }
+            File.Move(tempPath, SettingsPath, overwrite: true);
+        }
+        finally
+        {
+            File.Delete(tempPath);
+        }
     }
 }
