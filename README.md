@@ -6,7 +6,7 @@ OpenSteps, masaüstünde yaptığınız işlemleri ekran görüntüleri ve tıkl
 
 Kaydı durdurduğunuzda rehberi doğrudan HTML olarak kaydedebilirsiniz. Ekran görüntüleri ve görüntüleyici aynı dosyanın içindedir; alıcı dosyayı Edge veya Chrome ile internet bağlantısı olmadan açabilir.
 
-[**Windows için indir**](https://github.com/b061raporlama-hash/openstep/releases/latest) · [Sürüm notları](docs/releases/v1.1.0.md) · [Hata bildir](https://github.com/b061raporlama-hash/openstep/issues)
+[**Windows için indir**](https://github.com/b061raporlama-hash/openstep/releases/latest) · [Sürüm notları](docs/releases/v1.1.1.md) · [Hata bildir](https://github.com/b061raporlama-hash/openstep/issues)
 
 <p align="center">
   <img src="img/current/html-viewer.png" alt="OpenSteps HTML çıktısı: solda adım listesi, ortada ekran görüntüsü, altta açıklama ve gezinme düğmeleri" width="1000" />
@@ -19,7 +19,7 @@ Kaydı durdurduğunuzda rehberi doğrudan HTML olarak kaydedebilirsiniz. Ekran g
 
 ## İndir ve çalıştır
 
-1. [Son sürümün](https://github.com/b061raporlama-hash/openstep/releases/latest) **Assets** bölümünden `OpenSteps-v1.1.0-win-x64.exe` dosyasını indirin.
+1. [Son sürümün](https://github.com/b061raporlama-hash/openstep/releases/latest) **Assets** bölümünden `OpenSteps-v1.1.1-win-x64.exe` dosyasını indirin.
 2. İndirdiğiniz dosyayı çalıştırın. Uygulama taşınabilirdir ve doğrudan EXE dosyasından başlatılır.
 3. ZIP paketini tercih ederseniz çıkarıp içindeki `OpenSteps.App.exe` dosyasını çalıştırın.
 

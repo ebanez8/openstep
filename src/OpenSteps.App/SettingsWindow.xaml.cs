@@ -1,6 +1,8 @@
 using System.ComponentModel;
+using System.Diagnostics;
 using System.IO;
 using System.Windows;
+using System.Windows.Navigation;
 using OpenSteps.Core.Models;
 
 namespace OpenSteps.App;
@@ -27,6 +29,19 @@ public partial class SettingsWindow : Window
     {
         e.Cancel = _saving;
         base.OnClosing(e);
+    }
+
+    private void Feedback_RequestNavigate(object sender, RequestNavigateEventArgs e)
+    {
+        e.Handled = true;
+        try
+        {
+            Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
+        }
+        catch (Win32Exception)
+        {
+            LocalizedDialog.Show(this, AppText.Current.Text.Get("FeedbackOpenFailed"));
+        }
     }
 
     private async void Save_Click(object sender, RoutedEventArgs e)

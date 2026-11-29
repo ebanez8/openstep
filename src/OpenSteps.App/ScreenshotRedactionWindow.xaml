@@ -27,7 +27,7 @@
                 <WrapPanel VerticalAlignment="Center">
                     <TextBlock Text="{DynamicResource Loc.Tool}" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"
                                VerticalAlignment="Center" Margin="0,0,10,0" />
-                    <Button x:Name="PixelateToolButton" Content="{DynamicResource Loc.Pixel}" ToolTip="{DynamicResource Loc.Pixelate}" AutomationProperties.Name="{DynamicResource Loc.Pixelate}"
+                    <Button x:Name="PixelateToolButton" Content="{DynamicResource Loc.Pixelate}" ToolTip="{DynamicResource Loc.PixelateHint}" AutomationProperties.Name="{DynamicResource Loc.Pixelate}"
                             Click="PixelateTool_Click"
                             Padding="12,6" Margin="0,0,8,0" FontWeight="SemiBold" />
                     <Button x:Name="RedCircleToolButton" Content="{DynamicResource Loc.Circle}" ToolTip="{DynamicResource Loc.DrawRedCircle}" AutomationProperties.Name="{DynamicResource Loc.DrawRedCircle}"
@@ -47,9 +47,6 @@
                             Padding="12,6" Margin="0,0,8,0" />
                     <Button x:Name="LetterToolButton" Content="A" ToolTip="{DynamicResource Loc.LetterMarker}" AutomationProperties.Name="{DynamicResource Loc.LetterMarker}"
                             Click="LetterTool_Click"
-                            Padding="12,6" Margin="0,0,8,0" />
-                    <Button Content="{DynamicResource Loc.Reset}" ToolTip="{DynamicResource Loc.ResetMarkerSequence}" AutomationProperties.Name="{DynamicResource Loc.ResetMarkerSequence}"
-                            Click="ResetSequence_Click"
                             Padding="12,6" Margin="0,0,8,0" />
                     <Button Content="{DynamicResource Loc.Crop}" ToolTip="{DynamicResource Loc.CropScreenshot}" AutomationProperties.Name="{DynamicResource Loc.CropScreenshot}" Click="Crop_Click"
                             Padding="12,6" Margin="0,0,18,0" />

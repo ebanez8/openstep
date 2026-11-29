@@ -395,8 +395,6 @@ public partial class ScreenshotRedactionWindow : Window
 
     private void LetterTool_Click(object sender, RoutedEventArgs e) => SelectTool(ScreenshotEditTool.LetterMarker);
 
-    private void ResetSequence_Click(object sender, RoutedEventArgs e) => ResetMarkerSequence();
-
     private void SelectTool(ScreenshotEditTool tool)
     {
         _selectedTool = tool;

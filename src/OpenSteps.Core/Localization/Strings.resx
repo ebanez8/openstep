@@ -48,6 +48,8 @@
   <data name="ExportComplete" xml:space="preserve"><value>Export complete</value></data>
   <data name="ExportFailed" xml:space="preserve"><value>Export failed:&#10;{0}</value></data>
   <data name="ExportGuide" xml:space="preserve"><value>Export guide</value></data>
+  <data name="Feedback" xml:space="preserve"><value>Feedback</value></data>
+  <data name="FeedbackOpenFailed" xml:space="preserve"><value>The email app could not be opened. You can enter the address shown in Settings in your email app.</value></data>
   <data name="FullDesktop" xml:space="preserve"><value>Full Desktop</value></data>
   <data name="GuideDefaultTitle" xml:space="preserve"><value>OpenSteps Guide {0:yyyy-MM-dd HH.mm}</value></data>
   <data name="GuideTitleCaption" xml:space="preserve"><value>GUIDE TITLE</value></data>
@@ -115,7 +117,7 @@
   <data name="PauseRecording" xml:space="preserve"><value>Pause recording</value></data>
   <data name="Paused" xml:space="preserve"><value>Paused</value></data>
   <data name="Pixelate" xml:space="preserve"><value>Pixelate</value></data>
-  <data name="Pixel" xml:space="preserve"><value>Pixel</value></data>
+  <data name="PixelateHint" xml:space="preserve"><value>Hide the selected area by pixelating it</value></data>
   <data name="RecordMoreHint" xml:space="preserve"><value>Click ‘Record more steps’ to start capturing.</value></data>
   <data name="RecordMore" xml:space="preserve"><value>Record more steps</value></data>
   <data name="RecordingExportFailed" xml:space="preserve"><value>Recording could not be exported:&#10;{0}</value></data>
@@ -124,9 +126,7 @@
   <data name="Recording" xml:space="preserve"><value>Recording</value></data>
   <data name="RectangleShort" xml:space="preserve"><value>Rect</value></data>
   <data name="Redacted" xml:space="preserve"><value>Redacted</value></data>
-  <data name="ResetMarkerSequence" xml:space="preserve"><value>Reset marker sequence</value></data>
   <data name="ResetSelection" xml:space="preserve"><value>Reset Selection</value></data>
-  <data name="Reset" xml:space="preserve"><value>Reset</value></data>
   <data name="ResumeRecording" xml:space="preserve"><value>Resume recording</value></data>
   <data name="SavedGuideOpenFailed" xml:space="preserve"><value>That saved session could not be opened. It may have been deleted or its session.json may be damaged.</value></data>
   <data name="SavedGuidesHint" xml:space="preserve"><value>Open a previous capture or browse the folder on disk.</value></data>

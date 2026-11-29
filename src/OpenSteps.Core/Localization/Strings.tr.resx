@@ -48,6 +48,8 @@
   <data name="ExportComplete" xml:space="preserve"><value>Dışa aktarma tamamlandı</value></data>
   <data name="ExportFailed" xml:space="preserve"><value>Dışa aktarma başarısız oldu.&#10;{0}</value></data>
   <data name="ExportGuide" xml:space="preserve"><value>Rehberi dışa aktar</value></data>
+  <data name="Feedback" xml:space="preserve"><value>Geri bildirim</value></data>
+  <data name="FeedbackOpenFailed" xml:space="preserve"><value>E-posta uygulaması açılamadı. Ayarlar’da gösterilen adresi e-posta uygulamanıza elle girebilirsiniz.</value></data>
   <data name="FullDesktop" xml:space="preserve"><value>Tüm Masaüstü</value></data>
   <data name="GuideDefaultTitle" xml:space="preserve"><value>OpenSteps Rehberi {0:yyyy-MM-dd HH.mm}</value></data>
   <data name="GuideTitleCaption" xml:space="preserve"><value>REHBER BAŞLIĞI</value></data>
@@ -114,8 +116,8 @@
   <data name="PasteScreenshot" xml:space="preserve"><value>Yeni ekran görüntüsü yapıştır</value></data>
   <data name="PauseRecording" xml:space="preserve"><value>Kaydı duraklat</value></data>
   <data name="Paused" xml:space="preserve"><value>Duraklatıldı</value></data>
-  <data name="Pixelate" xml:space="preserve"><value>Pikselleştir</value></data>
-  <data name="Pixel" xml:space="preserve"><value>Piksel</value></data>
+  <data name="Pixelate" xml:space="preserve"><value>Buzla</value></data>
+  <data name="PixelateHint" xml:space="preserve"><value>Seçilen alanı pikselleştirerek gizle</value></data>
   <data name="RecordMoreHint" xml:space="preserve"><value>Kayda başlamak için “Daha fazla adım kaydet” düğmesine tıklayın.</value></data>
   <data name="RecordMore" xml:space="preserve"><value>Daha fazla adım kaydet</value></data>
   <data name="RecordingExportFailed" xml:space="preserve"><value>Kayıt dışa aktarılamadı.&#10;{0}</value></data>
@@ -124,9 +126,7 @@
   <data name="Recording" xml:space="preserve"><value>Kayıt sürüyor</value></data>
   <data name="RectangleShort" xml:space="preserve"><value>Dikdörtgen</value></data>
   <data name="Redacted" xml:space="preserve"><value>Gizlendi</value></data>
-  <data name="ResetMarkerSequence" xml:space="preserve"><value>İşaret sırasını sıfırla</value></data>
   <data name="ResetSelection" xml:space="preserve"><value>Seçimi Sıfırla</value></data>
-  <data name="Reset" xml:space="preserve"><value>Sıfırla</value></data>
   <data name="ResumeRecording" xml:space="preserve"><value>Kaydı sürdür</value></data>
   <data name="SavedGuideOpenFailed" xml:space="preserve"><value>Bu rehber açılamadı. Kayıt silinmiş veya session.json dosyası bozulmuş olabilir.</value></data>
   <data name="SavedGuidesHint" xml:space="preserve"><value>Önceki bir kaydı açın veya diskteki kayıt klasörüne göz atın.</value></data>

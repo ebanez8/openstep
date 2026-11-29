@@ -12,6 +12,11 @@
             <RadioButton x:Name="TurkishButton" Content="{DynamicResource Loc.Turkish}" Margin="0,0,0,8" />
             <RadioButton x:Name="EnglishButton" Content="{DynamicResource Loc.English}" />
         </StackPanel>
+        <TextBlock Text="{DynamicResource Loc.Feedback}" Margin="0,20,0,8" FontWeight="SemiBold" />
+        <TextBlock>
+            <Hyperlink NavigateUri="mailto:opensteps.feedback@outlook.com"
+                       RequestNavigate="Feedback_RequestNavigate">opensteps.feedback@outlook.com</Hyperlink>
+        </TextBlock>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
             <Button x:Name="CancelButton" Content="{DynamicResource Loc.Cancel}" IsCancel="True" MinWidth="90" />
             <Button x:Name="SaveButton" Content="{DynamicResource Loc.Save}" IsDefault="True" Click="Save_Click"
