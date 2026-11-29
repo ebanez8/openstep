@@ -7,10 +7,10 @@ OpenSteps, ekran görüntüleri ve tıklamalarla adım adım rehber hazırlayan 
 [**Windows için indir**](https://github.com/b061raporlama-hash/openstep/releases/latest) · [Sürüm notları](docs/releases/v1.1.1.md) · [Hata bildir](https://github.com/b061raporlama-hash/openstep/issues)
 
 <p align="center">
-  <a href="img/current/html-viewer.png"><img src="img/current/html-viewer.png" alt="OpenSteps HTML rehberinde adım listesi, Not Defteri’ndeki örnek iş akışı ve gezinme düğmeleri" /></a>
+  <a href="img/current/html-guide.png"><img src="img/current/html-guide.png" alt="OpenSteps HTML rehberinde adım listesi, Not Defteri’ndeki örnek iş akışı ve gezinme düğmeleri" /></a>
 </p>
 
-[HTML görüntüleyicisini tam boy aç](img/current/html-viewer.png)
+[HTML görüntüleyicisini tam boy aç](img/current/html-guide.png)
 
 **Not Defteri’ndeki örnek iş akışı**
 
