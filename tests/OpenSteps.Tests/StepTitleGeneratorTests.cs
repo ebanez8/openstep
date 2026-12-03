@@ -6,6 +6,7 @@ namespace OpenSteps.Tests;
 public sealed class StepTitleGeneratorTests
 {
     private readonly StepTitleGenerator _generator = new();
+    private readonly StepTitleGenerator _germanGenerator = new(StepLanguage.German);
 
     [Fact]
     public void Generate_UsesButtonElementName()
@@ -200,5 +201,153 @@ public sealed class StepTitleGeneratorTests
         };
 
         Assert.Equal("Click the \"Owner's Manual\" button", _generator.Generate(step));
+    }
+
+    [Fact]
+    public void Constructor_DefaultsToEnglish()
+    {
+        Assert.Equal(StepLanguage.English, new StepTitleGenerator().Language);
+    }
+
+    [Fact]
+    public void German_UsesButtonElementName()
+    {
+        var step = new RecordedStep { ElementName = "Speichern", ControlType = "Button", UsefulElementFound = true };
+
+        Assert.Equal("Schaltfläche 'Speichern' anklicken", _germanGenerator.Generate(step));
+    }
+
+    [Fact]
+    public void German_UsesMenuItemVerb()
+    {
+        var step = new RecordedStep { ElementName = "Datei", ControlType = "MenuItem", UsefulElementFound = true };
+
+        Assert.Equal("Menü 'Datei' öffnen", _germanGenerator.Generate(step));
+    }
+
+    [Fact]
+    public void German_UsesEditFieldText()
+    {
+        var step = new RecordedStep { ElementName = "Suche", ControlType = "Edit", UsefulElementFound = true };
+
+        Assert.Equal("Feld 'Suche' anklicken", _germanGenerator.Generate(step));
+    }
+
+    [Fact]
+    public void German_UsesGenericItemText()
+    {
+        var step = new RecordedStep { ElementName = "Bericht.docx", ControlType = "ListItem", UsefulElementFound = true };
+
+        Assert.Equal("Element 'Bericht.docx' anklicken", _germanGenerator.Generate(step));
+    }
+
+    [Fact]
+    public void German_FallsBackToWindowTitle()
+    {
+        var step = new RecordedStep { ElementName = "", WindowTitle = "Editor" };
+
+        var result = _germanGenerator.GenerateWithReason(step);
+
+        Assert.Equal("In 'Editor' klicken", result.Title);
+        Assert.Equal("window title fallback", result.Reason);
+    }
+
+    [Fact]
+    public void German_FallsBackToProcessName()
+    {
+        var step = new RecordedStep { ProcessName = "notepad" };
+
+        Assert.Equal("In 'notepad' klicken", _germanGenerator.Generate(step));
+    }
+
+    [Fact]
+    public void German_FallsBackToCoordinates()
+    {
+        var step = new RecordedStep { ClickX = 120, ClickY = 340 };
+
+        Assert.Equal("An Bildschirmposition (120, 340) klicken", _germanGenerator.Generate(step));
+    }
+
+    [Fact]
+    public void German_CreatesRightClickButtonTitle()
+    {
+        var step = new RecordedStep
+        {
+            ActionType = StepActionType.RightClick,
+            ElementName = "Speichern",
+            ControlType = "Button",
+            UsefulElementFound = true
+        };
+
+        Assert.Equal("Rechtsklick auf Schaltfläche 'Speichern'", _germanGenerator.Generate(step));
+    }
+
+    [Fact]
+    public void German_CreatesDoubleClickWindowFallback()
+    {
+        var step = new RecordedStep { ActionType = StepActionType.DoubleClick, WindowTitle = "Explorer" };
+
+        Assert.Equal("Doppelklick in 'Explorer'", _germanGenerator.Generate(step));
+    }
+
+    [Fact]
+    public void German_CreatesTextEntryTitleForNamedTarget()
+    {
+        var step = new RecordedStep { ActionType = StepActionType.TextEntry, InputTargetName = "Suche" };
+
+        Assert.Equal("Text in Feld 'Suche' eingeben", _germanGenerator.Generate(step));
+    }
+
+    [Fact]
+    public void German_CreatesTextEntryWindowFallback()
+    {
+        var step = new RecordedStep { ActionType = StepActionType.TextEntry, WindowTitle = "config.toml - Editor" };
+
+        Assert.Equal("Text in 'config.toml - Editor' eingeben", _germanGenerator.Generate(step));
+    }
+
+    [Fact]
+    public void German_CreatesTextEntryFallback()
+    {
+        var step = new RecordedStep { ActionType = StepActionType.TextEntry };
+
+        Assert.Equal("Text eingeben", _germanGenerator.Generate(step));
+    }
+
+    [Fact]
+    public void German_UsesSensitiveTextTitle()
+    {
+        var step = new RecordedStep
+        {
+            ActionType = StepActionType.TextEntry,
+            InputTargetName = "Passwort",
+            IsSensitiveInput = true
+        };
+
+        Assert.Equal("Verdeckten Text eingeben", _germanGenerator.Generate(step));
+    }
+
+    [Fact]
+    public void German_CreatesShortcutTitle()
+    {
+        var step = new RecordedStep { ActionType = StepActionType.Shortcut, ShortcutName = "Ctrl+S" };
+
+        Assert.Equal("Taste Ctrl+S drücken", _germanGenerator.Generate(step));
+    }
+
+    [Fact]
+    public void German_CreatesSpecialKeyTitle()
+    {
+        var step = new RecordedStep { ActionType = StepActionType.SpecialKey, SpecialKeyName = "Enter" };
+
+        Assert.Equal("Taste Enter drücken", _germanGenerator.Generate(step));
+    }
+
+    [Fact]
+    public void German_UsesDoubleQuotesWhenNameContainsSingleQuote()
+    {
+        var step = new RecordedStep { ElementName = "Owner's Manual", ControlType = "Button", UsefulElementFound = true };
+
+        Assert.Equal("Schaltfläche \"Owner's Manual\" anklicken", _germanGenerator.Generate(step));
     }
 }
